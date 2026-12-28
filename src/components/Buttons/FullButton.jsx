@@ -14,16 +14,19 @@ export default function FullButton({ title, action, border }) {
 }
 
 const Wrapper = styled.button`
-  border: 1px solid ${(props) => (props.border ? "#707070" : "#7620ff")};
-  background-color: ${(props) => (props.border ? "transparent" : "#7620ff")};
+  border: 1px solid ${(props) => (props.border ? "var(--text-muted)" : "var(--primary)")};
+  background-color: ${(props) => (props.border ? "transparent" : "var(--primary)")};
   width: 100%;
   padding: 15px;
   outline: none;
-  color: ${(props) => (props.border ? "#707070" : "#fff")};
+  font-weight: 600;
+  color: ${(props) => (props.border ? "var(--text-muted)" : "#fff")};
+  box-shadow: ${(props) => (props.border ? "none" : "0 6px 18px rgba(118, 32, 255, 0.3)")};
   :hover {
-    background-color: ${(props) => (props.border ? "transparent" : "#580cd2")};
-    border: 1px solid #7620ff;
-    color: ${(props) => (props.border ? "#7620ff" : "#fff")};
+    background-color: ${(props) => (props.border ? "transparent" : "var(--primary-hover)")};
+    border: 1px solid var(--primary);
+    color: ${(props) => (props.border ? "var(--primary)" : "#fff")};
+    transform: translateY(-2px);
   }
 `;
 

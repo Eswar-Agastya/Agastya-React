@@ -27,16 +27,27 @@ export default function Header() {
       <HeaderSection className="container flexSpaceCenter">
         <LeftSide className="flexCenter">
           <div>
-            <h1 className="extraBold font60">We are Agastya Global Circuits.</h1>
+            <Eyebrow>Electronics Design &amp; Manufacturing</Eyebrow>
+            <h1 className="extraBold font60">
+              Powering Tomorrow's <GradientText>Circuits</GradientText>
+            </h1>
             <HeaderP className="font15 semiBold">
-              We are dedicated to revolutionizing the electronics manufacturing industry with our commitment to innovation, quality, and customer satisfaction. 
-              Specializing in advanced circuit design and fabrication, we provide a comprehensive range of services tailored to meet the diverse needs of our clients across various sectors.
+              Agastya Global Circuits delivers end-to-end electronics solutions, from circuit design and PCB
+              fabrication to assembly and testing. We combine innovation, uncompromising quality and a
+              customer-first approach to serve automotive, industrial and defence clients.
             </HeaderP>
-            <BtnWrapper>
-              <Link activeClass="active" style={{ padding: "10px 15px" }} to="services" spy={true} smooth={true} offset={-80}>
-                <FullButton title="Get Started"/>
-              </Link>
-            </BtnWrapper>
+            <BtnRow>
+              <BtnWrapper>
+                <Link to="/services">
+                  <FullButton title="Explore Services"/>
+                </Link>
+              </BtnWrapper>
+              <BtnWrapper>
+                <Link to="/contact">
+                  <FullButton title="Get a Quote" border />
+                </Link>
+              </BtnWrapper>
+            </BtnRow>
           </div>
         </LeftSide>
         <RightSide>
@@ -69,6 +80,7 @@ export default function Header() {
         <HeaderInfoWrapper> 
           <MultiColorText> Our <span className="textRed">Industries</span> 
           </MultiColorText> 
+          <SectionSub>Specialised electronics for the sectors where reliability matters most.</SectionSub>
           </HeaderInfoWrapper>
           
           <div className="row textCenter">
@@ -77,7 +89,7 @@ export default function Header() {
               <ProjectBox
                 img={ProjectImg1}
                 title="Automotive"
-                text=""
+                text="Robust power and control electronics built for demanding vehicle environments."
                 // action={() => alert("clicked")}
               />
             </div>
@@ -85,7 +97,7 @@ export default function Header() {
               <ProjectBox
                 img={ProjectImg2}
                 title="Commercial and Industrial"
-                text=""
+                text="Efficient converters, controllers and PCBs for automation and commercial systems."
                 // action={() => alert("clicked")}
               />
             </div>
@@ -94,7 +106,7 @@ export default function Header() {
               <ProjectBox
                 img={ProjectImg3}
                 title="Defence"
-                text=""
+                text="High-reliability, precision-tested electronics for mission-critical applications."
                 // action={() => alert("clicked")}
               />
             </div>
@@ -156,6 +168,7 @@ export default function Header() {
       <HeaderInfoWrapper> 
           <MultiColorText> Our <span className="textRed">Clients</span> 
           </MultiColorText> 
+          <SectionSub>Trusted by leading brands for quality, precision and on-time delivery.</SectionSub>
           </HeaderInfoWrapper>
           <div className="lightBg" style={{ padding: "50px 0" }}>
                   <div className="container">
@@ -221,13 +234,53 @@ const HeaderP = styled.div`
 `;
 
 const BtnWrapper = styled.div`
-  max-width: 190px;
+  width: 190px;
   @media (max-width: 960px) {
     margin: 0 auto;
   }
 `;
 
+const BtnRow = styled.div`
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  a {
+    padding: 0;
+  }
+  @media (max-width: 960px) {
+    justify-content: center;
+  }
+`;
+
+const Eyebrow = styled.span`
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  background: var(--surface);
+`;
+
+const GradientText = styled.span`
+  background: linear-gradient(90deg, var(--primary), #1e90ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+`;
+
+const SectionSub = styled.p`
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+`;
+
 const GreyDiv = styled.div`
+  background-image: linear-gradient(180deg, var(--bg-alt), transparent);
   width: 30%;
   height: 700px;
   position: absolute;
@@ -293,7 +346,7 @@ const DotsWrapper = styled.div`
 
 const AdditionalSection = styled.div`
   padding: 10px 0;
-  background-color: #f9f9f9;
+  background-color: var(--bg-alt);
 `;
 
 const ExtraContentWrapper = styled.div`
@@ -318,11 +371,11 @@ const TextSection = styled.div`
 
 
 const HeaderInfoWrapper = styled.div` text-align: center; padding: 20px; .font13 { font-size: 13px; } `; 
-const MultiColorText = styled.h1` font-size: 40px; font-weight: 800; & > .textRed { color: #7620ff; } `;
+const MultiColorText = styled.h1` font-size: 40px; font-weight: 800; & > .textRed { background: linear-gradient(90deg, var(--primary), #ff4fa3); -webkit-background-clip: text; background-clip: text; color: transparent; } `;
 
 const AdditionalSection1 = styled.div`
   padding: 20px 0;
-  background-color: #f9f9f9;
+  background-color: var(--bg-alt);
 `;
 const ButtonWrapper = styled.div` 
   display: flex; justify-content: center; 

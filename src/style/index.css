@@ -37,25 +37,132 @@
     border-collapse: collapse;
     border-spacing: 0;
   }
+  /* THEME TOKENS */
+  :root {
+    --bg: #ffffff;
+    --bg-alt: rgba(238, 243, 252, 0.55);
+    --surface: #ffffff;
+    --surface-dark: #0B093B;
+    --text: #0B093B;
+    --text-muted: #5b5f77;
+    --primary: #7620FF;
+    --primary-hover: #580cd2;
+    --accent: #F2B300;
+    --border: #dfe3ee;
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --footer-bg: #2a2d3e;
+    --footer-text: #f5f5f5;
+    --link-hover: #7620FF;
+    --card-shadow: 0 8px 24px rgba(11, 9, 59, 0.08);
+    --card-shadow-hover: 0 16px 36px rgba(118, 32, 255, 0.22);
+    --img-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+    --logo-tile: transparent;
+    --img-filter: none;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d0f1a;
+    --bg-alt: rgba(20, 23, 40, 0.6);
+    --surface: #1a1e33;
+    --surface-dark: #070815;
+    --text: #e8eaf6;
+    --text-muted: #a0a6c4;
+    --primary: #9b6bff;
+    --primary-hover: #b794ff;
+    --accent: #ffc933;
+    --border: #2d3350;
+    --nav-bg: rgba(13, 15, 26, 0.85);
+    --footer-bg: #080a14;
+    --footer-text: #c9cde4;
+    --link-hover: #b794ff;
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --card-shadow-hover: 0 16px 36px rgba(155, 107, 255, 0.28);
+    --img-shadow: 0 2px 15px rgba(0, 0, 0, 0.7);
+    --logo-tile: #f1f3fa;
+    --img-filter: brightness(0.88) contrast(1.05);
+    color-scheme: dark;
+  }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+  .circuit-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
   a {
     text-decoration: none!important;
-    color: #0B093B;
+    color: var(--text);
+    transition: color 0.2s ease;
   }
   a:hover {
-    color: #7620FF;
+    color: var(--link-hover);
   }
   input:-webkit-autofill {
-    -webkit-box-shadow:0 0 0 50px #fff inset; /* Change the color to your own background color */
+    -webkit-box-shadow:0 0 0 50px var(--bg) inset;
     box-shadow: transparent;
-    -webkit-text-fill-color: #fff;
+    -webkit-text-fill-color: var(--text);
+  }
+  input, textarea {
+    color: var(--text);
+    font-family: inherit;
+  }
+  ::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+  ::selection {
+    background: var(--primary);
+    color: #fff;
+  }
+  img {
+    transition: filter 0.3s ease;
+  }
+  :root[data-theme="dark"] img {
+    filter: var(--img-filter);
   }
   body {
-    background: #fff;
-    color: #0B093B;
+    background: transparent;
+    color: var(--text);
     font-family: 'Khula', sans-serif;
     overflow-x: hidden;
     font-size: 16px;
     font-weight: 400;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-alt);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
   }
   .container {
     width: 100%;
@@ -78,8 +185,7 @@
     width: 50px; /* Circle diameter */
     height: 50px; /* Circle diameter */
     border-radius: 50%; /* Makes the button circular */
-    background-color: #7620ff;
-    ; /* Circle background color */
+    background-color: var(--primary);
     color: rgb(69, 19, 209); /* Arrow color */
     text-decoration: none; /* Removes underline from link */
     font-size: 20px; /* Size of the arrow */
@@ -210,8 +316,8 @@
     width: 100%;
   }
   .active {
-    border-bottom: 2px solid #7620FF;
-    color: #7620FF;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
   }
   .active1 {
     border-bottom: 2px ;
@@ -222,9 +328,7 @@
     margin: 10px 0;
   }
   .shadow {
-    box-shadow: 0 0 11px rgba(237, 232, 237, 0.5)  ; 
-    -webkit-box-shadow: 0 0 11px rgba(237, 232, 237, 0.5)  ; 
-    -moz-box-shadow: 0 0 11px rgba(237, 232, 237, 0.5)  ; 
+    box-shadow: var(--card-shadow);
   }
   /* FLEXBOX */
   .flex {
@@ -331,13 +435,13 @@
   }
   /* COLORS */
   .darkColor {
-    color: #0B093B;
+    color: var(--text);
   }
   .purpleColor {
-    color: #7620FF;
+    color: var(--primary);
   }
   .orangeColor {
-    color: #F2B300;
+    color: var(--accent);
   }
   .lightColor {
     color: #F5F5F5;
@@ -356,16 +460,16 @@
   }
   /* BACKGROUNDS */
   .darkBg {
-    background-color: #0B093B;
+    background-color: var(--surface-dark);
   }
   .purpleBg {
-    background-color: #7620FF;
+    background-color: var(--primary);
   }
   .orangeBg {
-    background-color: #F2B300;
+    background-color: var(--accent);
   }
   .lightBg {
-    background-color: #F5F5F5;
+    background-color: var(--bg-alt);
   }
   .coralBg {
     background-color: #C4FFFF;
@@ -377,5 +481,65 @@
     background-color: #707070;
   }
   .whiteBg {
-    background-color: #fff;
+    background-color: transparent;
+  }
+
+  /* THEME TOGGLE */
+  .theme-toggle {
+    position: relative;
+    width: 58px;
+    height: 30px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #8ec5ff, #c9b6ff);
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background 0.4s ease, border-color 0.3s ease;
+  }
+  :root[data-theme="dark"] .theme-toggle {
+    background: linear-gradient(135deg, #1b1f3d, #3a2a7a);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  .theme-toggle .knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s cubic-bezier(0.68, -0.3, 0.27, 1.3), background 0.3s ease;
+  }
+  :root[data-theme="dark"] .theme-toggle .knob {
+    transform: translateX(28px);
+    background: #11142a;
+  }
+
+  /* Logo: transparent, swapped per theme */
+  .brand-logo {
+    filter: none !important;
+  }
+  .logo-dark {
+    display: none;
+  }
+  :root[data-theme="dark"] .logo-light {
+    display: none;
+  }
+  :root[data-theme="dark"] .logo-dark {
+    display: inline-block;
+  }
+
+  /* Polish */
+  button, .animate {
+    transition: all 0.3s ease;
   }

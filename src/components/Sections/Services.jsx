@@ -25,8 +25,8 @@ export default function Services() {
         <div className="container">
           <HeaderInfo>
             <h1 className="font40 extraBold">Our Services</h1>
-            <p className="font13">
-              
+            <p className="font15" style={{ color: "var(--text-muted)", marginTop: "10px" }}>
+              From the first schematic to the final shipped unit, everything under one roof.
             </p>
           </HeaderInfo>
           <ServiceBoxRow className="flex">
@@ -38,6 +38,7 @@ export default function Services() {
                 subtitle="Analog/Digital Circuit Design"
                 subtitle1="Custom Circuit Design"
                 subtitle2="PCB Design"
+                subtitle3="Schematic Capture & Layout"
               />
            </ServiceBoxWrapper>
             <ServiceBoxWrapper>
@@ -46,6 +47,8 @@ export default function Services() {
                 title="Electronics Development"
                 subtitle="Embedded Systems Development"
                 subtitle1="IoT Solutions"
+                subtitle2="Firmware Development"
+                subtitle3="Prototyping & Proof of Concept"
               />  
             </ServiceBoxWrapper>
             <ServiceBoxWrapper>
@@ -55,14 +58,15 @@ export default function Services() {
                 subtitle="PCB Fabrication"
                 subtitle1="PCB Assembly"
                 subtitle2="Box Build"
-                subtitle3="Contract Manfacturing"
+                subtitle3="Contract Manufacturing"
               />
             </ServiceBoxWrapper>
             <ServiceBoxWrapper>
               <ServiceBox icon="printer" 
               title="Testing & Validation" 
               subtitle="Circuit Testing"
-              subtitle1="Functional Testing" />
+              subtitle1="Functional Testing"
+              subtitle2="Reliability Validation" />
             </ServiceBoxWrapper>
           </ServiceBoxRow>
         </div>
@@ -71,11 +75,11 @@ export default function Services() {
             <Advertising className="flexSpaceCenter">
               <AddLeft>
                 <h4 className="font15 semiBold">About Us</h4>
-                <h2 className="font40 extraBold">A Company of Creativity</h2>
+                <h2 className="font40 extraBold">Engineering Excellence, Built to Last</h2>
                 <p className="font12">
-                Agastya Global Circuits is a Leading provider of circuit design and manufacturing solutions, 
-                specializing in custom PCBs and testing services. We deliver high-quality, 
-                reliable electronics tailored to meet diverse industry needs.
+                Agastya Global Circuits is a leading provider of circuit design and manufacturing solutions,
+                specializing in custom PCBs and testing services. We deliver high-quality,
+                reliable electronics tailored to the needs of every industry we serve.
                 </p>
                 <ButtonsRow className="flexNullCenter" style={{ margin: "30px 0"}}>
                   <div style={{ width: "190px" }} >
@@ -123,13 +127,30 @@ const ServiceBoxRow = styled.div`
   }
 `;
 const ServiceBoxWrapper = styled.div`
-  width: 20%;
-  margin-right: 5%;
-  padding: 80px 0;
+  width: 22%;
+  margin-right: 3%;
+  padding: 30px 22px;
+  margin-top: 50px;
+  margin-bottom: 50px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+  &:last-child {
+    margin-right: 0;
+  }
+  &:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--card-shadow-hover);
+  }
   @media (max-width: 860px) {
     width: 100%;
+    margin-right: 0;
+    margin-top: 20px;
+    margin-bottom: 20px;
     text-align: center;
-    padding: 40px 0;
   }
 `;
 const HeaderInfo = styled.div`
@@ -138,9 +159,10 @@ const HeaderInfo = styled.div`
   }
 `;
 const Advertising = styled.div`
-  margin: 80px 0;
-  padding: 100px 0;
+  margin: 60px 0;
+  padding: 40px 0;
   position: relative;
+  align-items: center;
   @media (max-width: 1160px) {
     padding: 100px 0 40px 0;
   }
@@ -174,23 +196,40 @@ const AddLeft = styled.div`
   }
 `;
 const AddRight = styled.div`
-  width: 50%;
-  position: absolute;
-  top: -70px;
-  right: 0;
+  width: 46%;
   @media (max-width: 860px) {
-    width: 80%;
-    position: relative;
+    width: 90%;
     order: 1;
-    top: -40px;
+    margin-bottom: 30px;
   }
 `;
 const AddRightInner = styled.div`
   width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-auto-rows: 110px;
+  gap: 16px;
+  > div {
+    display: contents;
+  }
+  > div:nth-child(1) > div:nth-child(1) { grid-row: span 3; }
+  > div:nth-child(1) > div:nth-child(2) { grid-row: span 2; }
+  > div:nth-child(2) > div:nth-child(1) { grid-row: span 3; }
+  > div:nth-child(2) > div:nth-child(2) { grid-row: span 2; }
+  @media (max-width: 560px) {
+    grid-auto-rows: 80px;
+  }
+  && img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 `;
 const AddImgWrapp1 = styled.div`
-  width: 48%;
-  margin: 0 6% 10px 6%;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
   img {
     width: 100%;
     height: auto;
@@ -201,8 +240,8 @@ const AddImgWrapp1 = styled.div`
   }
 `;
 const AddImgWrapp2 = styled.div`
-  width: 30%;
-  margin: 0 5% 10px 5%;
+  width: 100%;
+  margin: 0;
   img {
     width: 100%;
     height: auto;
@@ -213,8 +252,8 @@ const AddImgWrapp2 = styled.div`
   }
 `;
 const AddImgWrapp3 = styled.div`
-  width: 20%;
-  margin-left: 40%;
+  width: 100%;
+  margin: 0;
   img {
     width: 100%;
     height: auto;
@@ -225,8 +264,8 @@ const AddImgWrapp3 = styled.div`
   }
 `;
 const AddImgWrapp4 = styled.div`
-  width: 30%;
-  margin: 0 5%auto;
+  width: 100%;
+  margin: 0;
   img {
     width: 100%;
     height: auto;

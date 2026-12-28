@@ -5,7 +5,10 @@ import "slick-carousel/slick/slick-theme.css";
 import "./style/flexboxgrid.min.css";
 import './style/index.css';
 import App from './App';
+import { getInitialTheme, applyTheme } from './components/Elements/ThemeToggle';
 import reportWebVitals from './reportWebVitals';
+
+applyTheme(getInitialTheme());
 
 ReactDOM.render(
   <>

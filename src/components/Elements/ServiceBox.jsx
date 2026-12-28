@@ -54,13 +54,24 @@ const TitleStyle = styled.h2`
   width: 100%;
   max-width: 300px;
   margin: 0 auto;
-  padding: 40px 0;
+  padding: 20px 0 16px;
+  color: var(--text);
   @media (max-width: 860px) {
-    padding: 20px 0;
+    padding: 16px 0;
   }
 `;
 const SubtitleStyle = styled.p`
   width: 100%;
   max-width: 300px;
   margin: 0 auto;
+  color: var(--text-muted);
+  line-height: 1.8;
+  :empty {
+    display: none;
+  }
+  ::before {
+    content: "✓ ";
+    color: var(--primary);
+    font-weight: 700;
+  }
 `;

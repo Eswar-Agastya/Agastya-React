@@ -10,7 +10,8 @@ import Backdrop from "../Elements/Backdrop";
 //import LogoIcon from "../../assets/svg/Logo";
 import BurgerIcon from "../../assets/svg/BurgerIcon";
 import AGC from "../../assets/img/AGC Logo.png";
-
+import AGCLight from "../../assets/img/AGC Logo Light.png";
+import ThemeToggle from "../Elements/ThemeToggle";
 
 export default function TopNavbar() {
   const [y, setY] = useState(window.scrollY);
@@ -31,14 +32,18 @@ export default function TopNavbar() {
       <Wrapper className="flexCenter animate whiteBg" style={y > 100 ? { height: "60px" } : { height: "80px" }}>
         <NavInner className="container flexSpaceCenter">
           <Link className="pointer flexNullCenter" to="home" smooth={true}img={AGC}>
-            <img src={AGC} alt="" style={y > 100 ? { height: "60px" } : { height: "80px" }}/>
+            <img className="brand-logo logo-light" src={AGC} alt="Agastya Global Circuits logo" style={y > 100 ? { height: "60px" } : { height: "80px" }}/>
+            <img className="brand-logo logo-dark" src={AGCLight} alt="" aria-hidden="true" style={y > 100 ? { height: "60px" } : { height: "80px" }}/>
             <h1 style={{ marginLeft: "15px" } } className="rainbow-text font20 extraBold">
             Agastya Global Circuits
             </h1>
           </Link>
-          <BurderWrapper className="pointer" onClick={() => toggleSidebar(!sidebarOpen)}>
-            <BurgerIcon />
-          </BurderWrapper>
+          <MobileControls>
+            <ThemeToggle />
+            <BurderWrapper className="pointer" aria-label="Open menu" onClick={() => toggleSidebar(!sidebarOpen)}>
+              <BurgerIcon />
+            </BurderWrapper>
+          </MobileControls>
           <UlWrapperRight className="flexNullCenter">
             <li className="semiBold font15 pointer">
               <Link activeClass="active" style={{ padding: "10px 15px" }} to="home" spy={true} smooth={true} offset={-80}>
@@ -60,6 +65,9 @@ export default function TopNavbar() {
                 Contact
               </Link>
             </li>
+            <li style={{ marginLeft: "15px" }}>
+              <ThemeToggle />
+            </li>
                       
           </UlWrapperRight>
         </NavInner>
@@ -74,21 +82,32 @@ const Wrapper = styled.nav`
   top: 0;
   left: 0;
   z-index: 999;
+  background-color: var(--nav-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
 `;
 const NavInner = styled.div`
   position: relative;
   height: 100%;
 `
+const MobileControls = styled.div`
+  display: none;
+  align-items: center;
+  height: 100%;
+  @media (max-width: 760px) {
+    display: flex;
+  }
+`;
 const BurderWrapper = styled.button`
   outline: none;
   border: 0px;
   background-color: transparent;
+  color: var(--text);
   height: 100%;
   padding: 0 15px;
-  display: none;
-  @media (max-width: 760px) {
-    display: block;
-  }
+  display: block;
 `;
 // const UlWrapper = styled.ul`
 //   display: flex;
@@ -97,6 +116,15 @@ const BurderWrapper = styled.button`
 //   }
 // `;
 const UlWrapperRight = styled.ul`
+  display: flex;
+  align-items: center;
+  li a {
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  li a:hover {
+    background-color: var(--bg-alt);
+  }
   @media (max-width: 760px) {
     display: none;
   }

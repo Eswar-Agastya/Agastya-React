@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import styled from "styled-components";
-import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
+import { whatsappUrl } from "../../whatsapp";
 import "react-toastify/dist/ReactToastify.css";
 // Assets
 import ContactImg1 from "../../assets/img/contact-1.jpg";
@@ -24,22 +24,26 @@ export default function Contact() {
     });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      const response = await axios.post("http://localhost:8080/api/contacts", formData);
-      console.log("Form data submitted successfully:", response.data);
-      toast.success("Form submitted successfully!", { autoClose: 10000, hideProgressBar: false });
-      setFormData({
-        fname: "",
-        email: "",
-        mobile: "",
-        message: ""
-      });
-    } catch (error) {
-      console.error("There was an error submitting the form:", error);
-      toast.error("Form submission failed. Please try again.", { autoClose: 10000, hideProgressBar: false });
+    const { fname, email, mobile, message } = formData;
+    const text =
+      `*New enquiry from Agastya website*\n\n` +
+      `*Name:* ${fname}\n` +
+      `*Email:* ${email}\n` +
+      `*Mobile:* ${mobile}\n` +
+      `*Message:* ${message}`;
+    const win = window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
+    if (!win) {
+      window.location.href = whatsappUrl(text);
     }
+    toast.success("Opening WhatsApp - please press Send to deliver your enquiry.", { autoClose: 8000, hideProgressBar: false });
+    setFormData({
+      fname: "",
+      email: "",
+      mobile: "",
+      message: ""
+    });
   };
 
   return (
@@ -54,13 +58,13 @@ export default function Contact() {
             <AddLeft>
               <Form onSubmit={handleSubmit}>
                 <label className="font13 flex">First name</label>
-                <input type="text" id="fname" name="fname" className="font20 extraBold" value={formData.fname} onChange={handleChange} />
+                <input type="text" id="fname" name="fname" required className="font20 extraBold" value={formData.fname} onChange={handleChange} />
                 <label className="font13 flex">Email</label>
-                <input type="email" id="email" name="email" className="font20 extraBold" value={formData.email} onChange={handleChange} />
+                <input type="email" id="email" name="email" required className="font20 extraBold" value={formData.email} onChange={handleChange} />
                 <label className="font13 flex">Mobile Number</label>
-                <input type="tel" id="mobile" name="mobile" className="font20 extraBold" value={formData.mobile} onChange={handleChange} />
+                <input type="tel" id="mobile" name="mobile" required className="font20 extraBold" value={formData.mobile} onChange={handleChange} />
                 <label className="font13 flex">Message</label>
-                <textarea rows="4" cols="50" type="text" id="message" name="message" className="font20 extraBold" value={formData.message} onChange={handleChange} />
+                <textarea rows="4" cols="50" type="text" id="message" name="message" required className="font20 extraBold" value={formData.message} onChange={handleChange} />
                 <SubmitWrapper className="flex">
                   <ButtonWrapper>
                     <ButtonInput type="submit" value="Send Message" />
@@ -116,7 +120,7 @@ const Form = styled.form`
     border: 0px;
     outline: none;
     box-shadow: none;
-    border-bottom: 1px solid #707070;
+    border-bottom: 1px solid var(--text-muted);
     margin-bottom: 30px;
   }
   input {
@@ -138,9 +142,9 @@ const ButtonWrapper = styled.div`
 `;
 
 const ButtonInput = styled.input`
-  background-color: #7620ff !important;
+  background-color: var(--primary) !important;
   color: #fff !important;
-  border: 1px solid #7620ff;
+  border: 1px solid var(--primary);
   padding: 15px;
   cursor: pointer;
   width: 100%;
@@ -148,8 +152,8 @@ const ButtonInput = styled.input`
   border-radius: 8px;
   outline: none;
   :hover {
-    background-color: #580cd2 !important;
-    border: 1px solid #580cd2 !important;
+    background-color: var(--primary-hover) !important;
+    border: 1px solid var(--primary-hover) !important;
     color: #fff !important;
   }
   @media (max-width: 991px) {
@@ -210,14 +214,31 @@ const AddRight = styled.div`
 
 const AddRightInner = styled.div`
   width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-auto-rows: 110px;
+  gap: 16px;
+  > div {
+    display: contents;
+  }
+  > div:nth-child(1) > div:nth-child(1) { grid-row: span 3; }
+  > div:nth-child(1) > div:nth-child(2) { grid-row: span 2; }
+  > div:nth-child(2) > div:nth-child(1) { grid-row: span 3; }
+  > div:nth-child(2) > div:nth-child(2) { grid-row: span 2; }
+  @media (max-width: 560px) {
+    grid-auto-rows: 80px;
+  }
 `;
 
 const AddImgWrapper = styled.div`
-  width: 48%;
-  margin: 1%;
+  width: 100%;
+  margin: 0;
+  min-height: 0;
   img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    display: block;
     border-radius: 1rem;
     box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
   }
