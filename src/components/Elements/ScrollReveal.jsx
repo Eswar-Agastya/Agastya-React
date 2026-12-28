@@ -1,15 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const SELECTORS = [
-  "#home > section",
-  "#home > div > div",
-  "#services > *",
-  "#products > * > *",
-  "#contact > *",
-  ".row > [class*='col-']",
-  "footer",
-].join(",");
+const SELECTORS = "[data-reveal]";
 
 export default function ScrollReveal() {
   const location = useLocation();
@@ -23,11 +15,15 @@ export default function ScrollReveal() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in-view");
+            const target = entry.target;
+            setTimeout(() => {
+              target.style.transitionDelay = "";
+            }, 1200);
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
     );
 
     // wait for the routed page to mount, then observe its blocks
@@ -35,7 +31,7 @@ export default function ScrollReveal() {
       document.querySelectorAll(SELECTORS).forEach((el, i) => {
         if (el.classList.contains("in-view")) return;
         el.classList.add("reveal");
-        el.style.transitionDelay = `${(i % 3) * 90}ms`;
+        el.style.transitionDelay = `${(Number(el.dataset.reveal) || i % 3) * 90}ms`;
         observer.observe(el);
       });
     }, 50);

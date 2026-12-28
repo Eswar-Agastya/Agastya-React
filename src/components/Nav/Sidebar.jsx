@@ -1,156 +1,88 @@
 import React from "react";
 import styled from "styled-components";
-// import { Link } from "react-scroll";
-import { Link } from 'react-router-dom';
-
-// Assets
+import { NavLink } from "react-router-dom";
 import CloseIcon from "../../assets/svg/CloseIcon";
-//import LogoIcon from "../../assets/svg/Logo";
 import AGC from "../../assets/img/AGC Logo Light.png";
-
+import { NAV_LINKS } from "./links";
 
 export default function Sidebar({ sidebarOpen, toggleSidebar }) {
+  const close = () => toggleSidebar(false);
   return (
-    <Wrapper className="animate darkBg" sidebarOpen={sidebarOpen}>
-      <SidebarHeader className="flexSpaceCenter">
-        <div className="flexNullCenter">
-        <img className="brand-logo" src={AGC} alt="Agastya Global Circuits logo" style={{ width:"20%" }}/>
-          <h1 className="whiteColor font20" style={{ marginLeft: "15px" }}>
-          Agastya Global Circuits
-          </h1>
-        </div>
-        <CloseBtn onClick={() => toggleSidebar(!sidebarOpen)} className="animate pointer">
+    <Wrapper $open={sidebarOpen} aria-hidden={!sidebarOpen}>
+      <Head>
+        <img src={AGC} alt="Agastya Global Circuits logo" />
+        <CloseBtn type="button" aria-label="Close menu" onClick={close}>
           <CloseIcon />
         </CloseBtn>
-      </SidebarHeader>
-
-      <UlStyle className="flexNullCenter flexColumn">
-        <li className="semiBold font15 pointer">
-          <Link
-            onClick={() => toggleSidebar(!sidebarOpen)}
-            activeClass="active"
-            className="whiteColor"
-            style={{ padding: "10px 15px" }}
-            to="home"
-            spy={true}
-            smooth={true}
-            offset={-60}
-          >
-            Home
-          </Link>
-        </li>
-        <li className="semiBold font15 pointer">
-          <Link
-            onClick={() => toggleSidebar(!sidebarOpen)}
-            activeClass="active"
-            className="whiteColor"
-            style={{ padding: "10px 15px" }}
-            to="services"
-            spy={true}
-            smooth={true}
-            offset={-60}
-          >
-            Services
-          </Link>
-        </li>
-        <li className="semiBold font15 pointer">
-          <Link
-            onClick={() => toggleSidebar(!sidebarOpen)}
-            activeClass="active"
-            className="whiteColor"
-            style={{ padding: "10px 15px" }}
-            to="products"
-            spy={true}
-            smooth={true}
-            offset={-60}
-          >
-            Products
-          </Link>
-        </li>
-        {/* <li className="semiBold font15 pointer">
-          <Link
-            onClick={() => toggleSidebar(!sidebarOpen)}
-            activeClass="active"
-            className="whiteColor"
-            style={{ padding: "10px 15px" }}
-            to="blog"
-            spy={true}
-            smooth={true}
-            offset={-60}
-          >
-            Blog
-          </Link>
-        </li>
-        <li className="semiBold font15 pointer">
-          <Link
-            onClick={() => toggleSidebar(!sidebarOpen)}
-            activeClass="active"
-            className="whiteColor"
-            style={{ padding: "10px 15px" }}
-            to="pricing"
-            spy={true}
-            smooth={true}
-            offset={-60}
-          >
-            Pricing
-          </Link>
-        </li> */}
-        <li className="semiBold font15 pointer">
-          <Link
-            onClick={() => toggleSidebar(!sidebarOpen)}
-            activeClass="active"
-            className="whiteColor"
-            style={{ padding: "10px 15px" }}
-            to="contact"
-            spy={true}
-            smooth={true}
-            offset={-60}
-          >
-            Contact
-          </Link>
-        </li>
-        
-      </UlStyle>
-      {/* <UlStyle className="flexSpaceCenter">
-        <li className="semiBold font15 pointer">
-          <a href="/" style={{ padding: "10px 30px 10px 0" }} className="whiteColor">
-            Log in
-          </a>
-        </li>
-        <li className="semiBold font15 pointer flexCenter">
-          <a href="/" className="radius8 lightBg" style={{ padding: "10px 15px" }}>
-            Get Started
-          </a>
-        </li>
-      </UlStyle> */}
+      </Head>
+      <ul>
+        {NAV_LINKS.map((l, i) => (
+          <li key={l.to} style={{ transitionDelay: `${i * 60}ms` }}>
+            <NavLink to={l.to} activeClassName="active" onClick={close}>
+              <small>0{i + 1}</small>
+              {l.label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
     </Wrapper>
   );
 }
 
 const Wrapper = styled.nav`
-  width: 400px;
-  height: 100vh;
   position: fixed;
   top: 0;
-  padding: 0 30px;
-  right: ${(props) => (props.sidebarOpen ? "0px" : "-400px")};
+  right: 0;
+  width: min(380px, 100%);
+  height: 100vh;
   z-index: 9999;
-  @media (max-width: 400px) {
-    width: 100%;
+  padding: 24px 32px;
+  background: rgba(8, 10, 24, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid var(--border);
+  transform: translateX(${(p) => (p.$open ? "0" : "105%")});
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  ul {
+    margin-top: 40px;
+  }
+  li {
+    margin: 6px 0;
+    opacity: ${(p) => (p.$open ? 1 : 0)};
+    transform: translateX(${(p) => (p.$open ? "0" : "30px")});
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 0;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: #aeb4d8;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  a small {
+    font-size: 0.8rem;
+    color: var(--primary);
+  }
+  a.active,
+  a:hover {
+    color: #fff;
   }
 `;
-const SidebarHeader = styled.div`
-  padding: 20px 0;
+const Head = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  img {
+    height: 44px;
+  }
 `;
 const CloseBtn = styled.button`
-  border: 0px;
-  outline: none;
-  background-color: transparent;
+  border: 0;
+  background: transparent;
   padding: 10px;
-`;
-const UlStyle = styled.ul`
-  padding: 40px;
-  li {
-    margin: 20px 0;
-  }
+  cursor: pointer;
 `;

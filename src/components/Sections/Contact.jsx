@@ -3,26 +3,19 @@ import styled from "styled-components";
 import { toast, ToastContainer } from "react-toastify";
 import { whatsappUrl } from "../../whatsapp";
 import "react-toastify/dist/ReactToastify.css";
-// Assets
-import ContactImg1 from "../../assets/img/contact-1.jpg";
-import ContactImg2 from "../../assets/img/contact-2.jpg";
-import ContactImg3 from "../../assets/img/contact-3.jpg";
-import ContactImg4 from "../../assets/img/contact-4.jpg";
+
+const EMPTY = { fname: "", email: "", mobile: "", message: "" };
+
+const INFO = [
+  { icon: "fa-location-dot", label: "Visit us", value: "No.9A, 1st Main, Vinayaka Layout, Near IIHMR College, Hulimangala, Jigani Hobli, Anekal Taluk, Bengaluru - 560105, Karnataka" },
+  { icon: "fa-envelope", label: "Email", value: "contact@agastyaglobalcircuits.com", href: "mailto:contact@agastyaglobalcircuits.com" },
+  { icon: "fa-phone", label: "Call", value: "+91 85550 30517", href: "tel:+918555030517" },
+];
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    fname: "",
-    email: "",
-    mobile: "",
-    message: ""
-  });
+  const [formData, setFormData] = useState(EMPTY);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -38,62 +31,69 @@ export default function Contact() {
       window.location.href = whatsappUrl(text);
     }
     toast.success("Opening WhatsApp - please press Send to deliver your enquiry.", { autoClose: 8000, hideProgressBar: false });
-    setFormData({
-      fname: "",
-      email: "",
-      mobile: "",
-      message: ""
-    });
+    setFormData(EMPTY);
   };
 
   return (
     <Wrapper id="contact">
-      <ToastContainer autoClose={5000} hideProgressBar={false} />
-      <div className="lightBg">
-        <div className="container">
-          <HeaderInfo>
-            <h1 className="font40 extraBold">Let's get in touch</h1>
-          </HeaderInfo>
-          <Advertising className="flexSpaceCenter">
-            <AddLeft>
-              <Form onSubmit={handleSubmit}>
-                <label className="font13 flex">First name</label>
-                <input type="text" id="fname" name="fname" required className="font20 extraBold" value={formData.fname} onChange={handleChange} />
-                <label className="font13 flex">Email</label>
-                <input type="email" id="email" name="email" required className="font20 extraBold" value={formData.email} onChange={handleChange} />
-                <label className="font13 flex">Mobile Number</label>
-                <input type="tel" id="mobile" name="mobile" required className="font20 extraBold" value={formData.mobile} onChange={handleChange} />
-                <label className="font13 flex">Message</label>
-                <textarea rows="4" cols="50" type="text" id="message" name="message" required className="font20 extraBold" value={formData.message} onChange={handleChange} />
-                <SubmitWrapper className="flex">
-                  <ButtonWrapper>
-                    <ButtonInput type="submit" value="Send Message" />
-                  </ButtonWrapper>
-                </SubmitWrapper>
-              </Form>
-            </AddLeft>
-            <AddRight>
-              <AddRightInner>
-                <div className="flexNullCenter">
-                  <AddImgWrapper className="flexCenter">
-                    <img src={ContactImg1} alt="office" />
-                  </AddImgWrapper>
-                  <AddImgWrapper>
-                    <img src={ContactImg4} alt="office" />
-                  </AddImgWrapper>
-                </div>
-                <div className="flexNullCenter">
-                  <AddImgWrapper>
-                    <img src={ContactImg2} alt="office" />
-                  </AddImgWrapper>
-                  <AddImgWrapper>
-                    <img src={ContactImg3} alt="office" />
-                  </AddImgWrapper>
-                </div>
-              </AddRightInner>
-            </AddRight>
-          </Advertising>
+      <ToastContainer autoClose={5000} hideProgressBar={false} theme="dark" />
+      <div className="container">
+        <div className="section-head" data-reveal="0">
+          <span className="eyebrow">Contact</span>
+          <h1>
+            Let's <span className="grad-text">get in touch</span>
+          </h1>
+          <p>Tell us about your project, specification or quantity. Our engineers will reply with next steps quickly.</p>
         </div>
+
+        <Layout>
+          <Info data-reveal="0">
+            {INFO.map((i) => {
+              const Tag = i.href ? "a" : "div";
+              return (
+                <Tag key={i.label} className="item glass" href={i.href}>
+                  <span className="ico">
+                    <i className={`fas ${i.icon}`} />
+                  </span>
+                  <div>
+                    <small>{i.label}</small>
+                    <p>{i.value}</p>
+                  </div>
+                </Tag>
+              );
+            })}
+            <a
+              className="btn btn-ghost wa"
+              href={whatsappUrl("Hello Agastya Global Circuits, I'd like to enquire.")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i className="fab fa-whatsapp" /> Chat on WhatsApp
+            </a>
+          </Info>
+
+          <Form className="glass" onSubmit={handleSubmit} data-reveal="1">
+            <Field>
+              <input type="text" id="fname" name="fname" required placeholder=" " value={formData.fname} onChange={handleChange} />
+              <label htmlFor="fname">First name</label>
+            </Field>
+            <Field>
+              <input type="email" id="email" name="email" required placeholder=" " value={formData.email} onChange={handleChange} />
+              <label htmlFor="email">Email</label>
+            </Field>
+            <Field>
+              <input type="tel" id="mobile" name="mobile" required placeholder=" " value={formData.mobile} onChange={handleChange} />
+              <label htmlFor="mobile">Mobile number</label>
+            </Field>
+            <Field>
+              <textarea rows="5" id="message" name="message" required placeholder=" " value={formData.message} onChange={handleChange} />
+              <label htmlFor="message">Message</label>
+            </Field>
+            <button type="submit" className="btn btn-primary">
+              Send Message <i className="fas fa-paper-plane" />
+            </button>
+          </Form>
+        </Layout>
       </div>
     </Wrapper>
   );
@@ -101,147 +101,116 @@ export default function Contact() {
 
 const Wrapper = styled.section`
   width: 100%;
-  margin-top: 100px;
-`;
-
-const HeaderInfo = styled.div`
-  padding: 70px 0 30px 0;
-  @media (max-width: 860px) {
-    text-align: center;
+  padding: 150px 0 110px;
+  min-height: 100vh;
+  .section-head h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 16px 0 14px;
   }
 `;
-
+const Layout = styled.div`
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 30px;
+  align-items: start;
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+`;
+const Info = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  .item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 22px 24px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  a.item:hover {
+    transform: translateX(6px);
+    border-color: var(--primary);
+  }
+  .ico {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--grad);
+    color: #05060f;
+  }
+  small {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  p {
+    margin-top: 2px;
+    word-break: break-word;
+    font-size: 0.97rem;
+  }
+  .wa i {
+    color: #25d366;
+  }
+`;
 const Form = styled.form`
-  padding: 70px 0 30px 0;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-shadow: var(--glow), var(--card-shadow);
+  .btn {
+    align-self: flex-start;
+  }
+  @media (max-width: 560px) {
+    padding: 24px 20px;
+    .btn {
+      align-self: stretch;
+    }
+  }
+`;
+const Field = styled.div`
+  position: relative;
   input,
   textarea {
     width: 100%;
-    background-color: transparent;
-    border: 0px;
+    padding: 22px 18px 10px;
+    font-size: 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
     outline: none;
-    box-shadow: none;
-    border-bottom: 1px solid var(--text-muted);
-    margin-bottom: 30px;
+    resize: vertical;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
   }
-  input {
-    height: 50px;
+  input:focus,
+  textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.14);
   }
-  textarea {
-    min-height: 100px;
+  label {
+    position: absolute;
+    left: 18px;
+    top: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: all 0.2s ease;
   }
-  @media (max-width: 860px) {
-    padding: 30px 0;
-  }
-`;
-
-const ButtonWrapper = styled.div`
-   max-width: 190px;
-  @media (max-width: 960px) {
-    margin: 0 auto;
-  }
-`;
-
-const ButtonInput = styled.input`
-  background-color: var(--primary) !important;
-  color: #fff !important;
-  border: 1px solid var(--primary);
-  padding: 15px;
-  cursor: pointer;
-  width: 100%;
-  max-width: 220px;
-  border-radius: 8px;
-  outline: none;
-  :hover {
-    background-color: var(--primary-hover) !important;
-    border: 1px solid var(--primary-hover) !important;
-    color: #fff !important;
-  }
-  @media (max-width: 991px) {
-    margin: 0 auto;
+  input:focus + label,
+  input:not(:placeholder-shown) + label,
+  textarea:focus + label,
+  textarea:not(:placeholder-shown) + label {
+    top: 6px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
   }
 `;
-
-const SubmitWrapper = styled.div`
-  display: flex;
-  @media (max-width: 991px) {
-    width: 100%;
-    margin-bottom: 50px;
-  }
-`;
-
-const Advertising = styled.div`
-  display: flex;
-  justify-content: space-between;
-
-  margin: 0px 0;
-  padding: 0px 0;
-  @media (max-width: 1160px) {
-    flex-direction: column;
-    padding: 100px 0 40px 0;
-  }
-  @media (max-width: 860px) {
-    padding: 0 0 30px 0;
-    margin: 80px 0 0px 0;
-  }
-`;
-
-const AddLeft = styled.div`
-  width: 48%;
-  p {
-    max-width: 475px;
-  }
-  @media (max-width: 860px) {
-    width: 100%;
-    order: 2;
-    text-align: center;
-    h2 {
-      line-height: 3rem;
-      margin: 15px 0;
-    }
-    p {
-      margin: 0 auto;
-    }
-  }
-`;
-
-const AddRight = styled.div`
-  width: 48%;
-  @media (max-width: 860px) {
-    width: 100%;
-    order: 1;
-  }
-`;
-
-const AddRightInner = styled.div`
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  grid-auto-rows: 110px;
-  gap: 16px;
-  > div {
-    display: contents;
-  }
-  > div:nth-child(1) > div:nth-child(1) { grid-row: span 3; }
-  > div:nth-child(1) > div:nth-child(2) { grid-row: span 2; }
-  > div:nth-child(2) > div:nth-child(1) { grid-row: span 3; }
-  > div:nth-child(2) > div:nth-child(2) { grid-row: span 2; }
-  @media (max-width: 560px) {
-    grid-auto-rows: 80px;
-  }
-`;
-
-const AddImgWrapper = styled.div`
-  width: 100%;
-  margin: 0;
-  min-height: 0;
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    border-radius: 1rem;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-  }
-`;
-
-export { Wrapper, HeaderInfo, Form, ButtonWrapper, ButtonInput, SubmitWrapper, Advertising, AddLeft, AddRight, AddRightInner, AddImgWrapper };

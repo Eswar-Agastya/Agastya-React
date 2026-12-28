@@ -10,8 +10,9 @@ import Footer from "./components/Sections/Footer.jsx";
 import UserList from "./components/Sections/DataList.jsx";
 import ScrollToTop from "./components/ScrollTop.jsx";
 import NotFound from "./components/Sections/NotFound.jsx";
-import CircuitBackground from "./components/Elements/CircuitBackground.jsx";
+import FxBackground from "./components/Elements/FxBackground.jsx";
 import ScrollReveal from "./components/Elements/ScrollReveal.jsx";
+import FloatingUI from "./components/Elements/FloatingUI.jsx";
 
 function AppContent() {
   const location = useLocation();
@@ -23,8 +24,9 @@ function AppContent() {
   return (
     <>
       <ScrollToTop />
-      <CircuitBackground />
+      <FxBackground />
       <ScrollReveal />
+      {showHeaderFooter && <FloatingUI />}
       {/* Render TopNavbar only for valid routes */}
       {showHeaderFooter && <TopNavbar />}
       <Switch>

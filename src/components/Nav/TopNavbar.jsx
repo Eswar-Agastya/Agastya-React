@@ -1,133 +1,158 @@
 import React, { useEffect, useState } from "react";
-import { Link } from 'react-router-dom';
-
+import { NavLink, Link } from "react-router-dom";
 import styled from "styled-components";
-//import { Link } from "react-scroll";
-// Components
 import Sidebar from "../Nav/Sidebar";
 import Backdrop from "../Elements/Backdrop";
-// Assets
-//import LogoIcon from "../../assets/svg/Logo";
-import BurgerIcon from "../../assets/svg/BurgerIcon";
+import ThemeToggle from "../Elements/ThemeToggle";
 import AGC from "../../assets/img/AGC Logo.png";
 import AGCLight from "../../assets/img/AGC Logo Light.png";
-import ThemeToggle from "../Elements/ThemeToggle";
+
+import { NAV_LINKS } from "./links";
 
 export default function TopNavbar() {
-  const [y, setY] = useState(window.scrollY);
+  const [scrolled, setScrolled] = useState(false);
   const [sidebarOpen, toggleSidebar] = useState(false);
 
   useEffect(() => {
-    window.addEventListener("scroll", () => setY(window.scrollY));
-    return () => {
-      window.removeEventListener("scroll", () => setY(window.scrollY));
-    };
-  }, [y]);
-
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       <Sidebar sidebarOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
       {sidebarOpen && <Backdrop toggleSidebar={toggleSidebar} />}
-      <Wrapper className="flexCenter animate whiteBg" style={y > 100 ? { height: "60px" } : { height: "80px" }}>
-        <NavInner className="container flexSpaceCenter">
-          <Link className="pointer flexNullCenter" to="home" smooth={true}img={AGC}>
-            <img className="brand-logo logo-light" src={AGC} alt="Agastya Global Circuits logo" style={y > 100 ? { height: "60px" } : { height: "80px" }}/>
-            <img className="brand-logo logo-dark" src={AGCLight} alt="" aria-hidden="true" style={y > 100 ? { height: "60px" } : { height: "80px" }}/>
-            <h1 style={{ marginLeft: "15px" } } className="rainbow-text font20 extraBold">
-            Agastya Global Circuits
-            </h1>
-          </Link>
-          <MobileControls>
+      <Bar $scrolled={scrolled}>
+        <Pill className="glass">
+          <Brand to="/home">
+            <img className="brand-logo logo-light" src={AGC} alt="Agastya Global Circuits logo" />
+            <img className="brand-logo logo-dark" src={AGCLight} alt="" aria-hidden="true" />
+            <span className="grad-text">
+              <b>Agastya Global Circuits</b>
+            </span>
+          </Brand>
+          <Links>
+            {NAV_LINKS.map((l) => (
+              <li key={l.to}>
+                <NavLink to={l.to} activeClassName="active">
+                  {l.label}
+                </NavLink>
+              </li>
+            ))}
+          </Links>
+          <Right>
             <ThemeToggle />
-            <BurderWrapper className="pointer" aria-label="Open menu" onClick={() => toggleSidebar(!sidebarOpen)}>
-              <BurgerIcon />
-            </BurderWrapper>
-          </MobileControls>
-          <UlWrapperRight className="flexNullCenter">
-            <li className="semiBold font15 pointer">
-              <Link activeClass="active" style={{ padding: "10px 15px" }} to="home" spy={true} smooth={true} offset={-80}>
-                Home
-              </Link>
-            </li>
-            <li className="semiBold font15 pointer">
-              <Link activeClass="active" style={{ padding: "10px 15px" }} to="services" spy={true} smooth={true} offset={-80}>
-                Services
-              </Link>
-            </li>
-            <li className="semiBold font15 pointer">
-              <Link activeClass="active" style={{ padding: "10px 15px" }} to="products" spy={true} smooth={true} offset={-80}>
-                Products
-              </Link>
-            </li>
-            <li className="semiBold font15 pointer">
-              <Link activeClass="active" style={{ padding: "10px 15px" }} to="contact" spy={true} smooth={true} offset={-80}>
-                Contact
-              </Link>
-            </li>
-            <li style={{ marginLeft: "15px" }}>
-              <ThemeToggle />
-            </li>
-                      
-          </UlWrapperRight>
-        </NavInner>
-      </Wrapper>
+            <Link to="/contact" className="btn btn-primary quote">
+              Get a Quote
+            </Link>
+            <Burger type="button" aria-label="Open menu" onClick={() => toggleSidebar(!sidebarOpen)}>
+              <span />
+              <span />
+              <span />
+            </Burger>
+          </Right>
+        </Pill>
+      </Bar>
     </>
   );
 }
 
-const Wrapper = styled.nav`
-  width: 100%;
+const Bar = styled.nav`
   position: fixed;
-  top: 0;
+  top: ${(p) => (p.$scrolled ? "10px" : "20px")};
   left: 0;
+  width: 100%;
   z-index: 999;
-  background-color: var(--nav-bg) !important;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+  padding: 0 18px;
+  transition: top 0.3s ease;
 `;
-const NavInner = styled.div`
-  position: relative;
-  height: 100%;
-`
-const MobileControls = styled.div`
-  display: none;
-  align-items: center;
-  height: 100%;
-  @media (max-width: 760px) {
-    display: flex;
-  }
-`;
-const BurderWrapper = styled.button`
-  outline: none;
-  border: 0px;
-  background-color: transparent;
-  color: var(--text);
-  height: 100%;
-  padding: 0 15px;
-  display: block;
-`;
-// const UlWrapper = styled.ul`
-//   display: flex;
-//   @media (max-width: 760px) {
-//     display: none;
-//   }
-// `;
-const UlWrapperRight = styled.ul`
+const Pill = styled.div`
+  max-width: 1180px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  li a {
-    border-radius: 8px;
-    transition: color 0.2s ease, background-color 0.2s ease;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 12px 8px 20px;
+  border-radius: 999px;
+  background: var(--nav-bg);
+`;
+const Brand = styled(Link)`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  img {
+    height: 42px;
+    width: auto;
   }
-  li a:hover {
-    background-color: var(--bg-alt);
+  span {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.05rem;
+    white-space: nowrap;
   }
-  @media (max-width: 760px) {
+  @media (max-width: 480px) {
+    span {
+      display: none;
+    }
+  }
+`;
+const Links = styled.ul`
+  display: flex;
+  gap: 6px;
+  a {
+    display: block;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+  }
+  a:hover {
+    color: var(--text);
+    background: var(--surface-strong);
+  }
+  a.active {
+    color: var(--text);
+    background: var(--surface-strong);
+    box-shadow: inset 0 0 0 1px var(--border), 0 0 24px rgba(34, 211, 238, 0.18);
+  }
+  @media (max-width: 860px) {
     display: none;
   }
 `;
-
-
+const Right = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  .quote {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 860px) {
+    .quote {
+      display: none;
+    }
+  }
+`;
+const Burger = styled.button`
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 10px;
+  cursor: pointer;
+  span {
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+  }
+  @media (max-width: 860px) {
+    display: flex;
+  }
+`;
