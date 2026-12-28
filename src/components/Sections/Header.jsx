@@ -71,10 +71,43 @@ function ChipArt() {
         </radialGradient>
       </defs>
       <circle cx="200" cy="200" r="190" fill="url(#chipGlow)" />
+      <g stroke="url(#chipGrad)" strokeWidth="0.5" opacity="0.12">
+        {[40, 80, 120, 160, 200, 240, 280, 320, 360].map((v) => (
+          <g key={v}>
+            <line x1={v} y1="0" x2={v} y2="400" />
+            <line x1="0" y1={v} x2="400" y2={v} />
+          </g>
+        ))}
+      </g>
+      <g className="orbit">
+        <circle cx="200" cy="200" r="175" fill="none" stroke="url(#chipGrad)" strokeWidth="1" strokeDasharray="4 10" opacity="0.5" />
+        <circle cx="200" cy="25" r="6" fill="#f472b6" />
+        <circle cx="375" cy="200" r="4" fill="#22d3ee" />
+        <circle cx="76" cy="324" r="5" fill="#8b5cf6" />
+      </g>
+      <polyline
+        className="wave"
+        points="20,372 70,372 85,352 100,392 115,362 130,372 380,372"
+        fill="none"
+        stroke="#22d3ee"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.8"
+      />
+      <g fill="none" stroke="url(#chipGrad)" strokeWidth="1.5" opacity="0.9">
+        {[[90, 60], [310, 60], [90, 340], [310, 340]].map(([x, y], i) => (
+          <g key={i} className="smd" style={{ animationDelay: `${i * 0.6}s` }}>
+            <rect x={x - 12} y={y - 5} width="24" height="10" rx="2" fill="rgba(10,12,30,0.9)" />
+            <line x1={x - 18} y1={y} x2={x - 12} y2={y} />
+            <line x1={x + 12} y1={y} x2={x + 18} y2={y} />
+          </g>
+        ))}
+      </g>
       <g fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {TRACES.map((d, i) => (
           <g key={i}>
-            <path d={d} stroke="url(#chipGrad)" opacity="0.28" />
+            <path d={d} stroke="url(#chipGrad)" opacity="0.28" pathLength="1" className="build" style={{ animationDelay: `${i * 0.25}s` }} />
             <path d={d} stroke="url(#chipGrad)" className="pulse" style={{ animationDelay: `${i * 0.35}s` }} />
           </g>
         ))}
@@ -94,7 +127,10 @@ function ChipArt() {
         CIRCUITS
       </text>
       {[[60, 20], [300, 20], [60, 380], [300, 380], [20, 140], [380, 260]].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="5" fill="#22d3ee" className="node" style={{ animationDelay: `${i * 0.4}s` }} />
+        <g key={i}>
+          <circle cx={x} cy={y} r="9" fill="none" stroke="#22d3ee" strokeWidth="1" opacity="0.5" />
+          <circle cx={x} cy={y} r="5" fill="#22d3ee" className="node" style={{ animationDelay: `${i * 0.4}s` }} />
+        </g>
       ))}
     </svg>
   );
@@ -154,6 +190,9 @@ export default function Header() {
           </Chip>
           <Chip className="glass c3">
             <i className="fas fa-shield-halved" /> Defence grade
+          </Chip>
+          <Chip className="glass c4">
+            <i className="fas fa-vial-circle-check" /> 100% tested
           </Chip>
           <Ring />
         </HeroVisual>
@@ -290,6 +329,17 @@ const blip = keyframes`
   50% { opacity: 1; }
 `;
 const scroll = keyframes` to { transform: translateX(-50%); } `;
+const build = keyframes`
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  5% { opacity: 0.6; }
+  35%, 85% { stroke-dashoffset: 0; opacity: 0.45; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+`;
+const assemble = keyframes`
+  0%, 20% { opacity: 0; transform: scale(0.6); }
+  40%, 85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+`;
 const scan = keyframes`
   0% { top: -20%; }
   100% { top: 120%; }
@@ -382,6 +432,23 @@ const HeroVisual = styled.div`
     .node {
       animation: ${blip} 2s ease-in-out infinite;
     }
+    .build {
+      stroke-dasharray: 1;
+      animation: ${build} 12s ease-in-out infinite;
+    }
+    .smd {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ${assemble} 12s ease-in-out infinite;
+    }
+    .orbit {
+      transform-origin: 200px 200px;
+      animation: ${spin} 24s linear infinite;
+    }
+    .wave {
+      stroke-dasharray: 400;
+      animation: ${dash} 3s ease-in-out infinite alternate;
+    }
   }
   .scan {
     position: absolute;
@@ -424,6 +491,14 @@ const Chip = styled.div`
     animation-delay: -3.2s;
     i {
       color: var(--accent);
+    }
+  }
+  &.c4 {
+    top: 14%;
+    right: -2%;
+    animation-delay: -2.4s;
+    i {
+      color: #f472b6;
     }
   }
   @media (max-width: 560px) {
