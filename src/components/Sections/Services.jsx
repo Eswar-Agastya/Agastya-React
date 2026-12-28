@@ -1,277 +1,207 @@
 import React from "react";
 import styled from "styled-components";
-// Components
-// import ClientSlider from "../Elements/ClientSlider";
-import ServiceBox from "../Elements/ServiceBox";
-import FullButton from "../Buttons/FullButton";
-// Assets
+import { Link } from "react-router-dom";
+import Tilt from "../Elements/Tilt";
+
 import AddImage1 from "../../assets/img/add/1.jpg";
 import AddImage2 from "../../assets/img/add/2.jpg";
 import AddImage3 from "../../assets/img/add/3.jpg";
 import AddImage4 from "../../assets/img/add/4.jpg";
-// import { Link } from "react-scroll";
-import { Link } from 'react-router-dom';
 
+const SERVICES = [
+  {
+    icon: "fa-pen-ruler",
+    title: "Design Services",
+    items: ["Analog/Digital Circuit Design", "Custom Circuit Design", "PCB Design", "Schematic Capture & Layout"],
+  },
+  {
+    icon: "fa-microchip",
+    title: "Electronics Development",
+    items: ["Embedded Systems Development", "IoT Solutions", "Firmware Development", "Prototyping & Proof of Concept"],
+  },
+  {
+    icon: "fa-industry",
+    title: "Manufacturing Services",
+    items: ["PCB Fabrication", "PCB Assembly", "Box Build", "Contract Manufacturing"],
+  },
+  {
+    icon: "fa-vial-circle-check",
+    title: "Testing & Validation",
+    items: ["Circuit Testing", "Functional Testing", "Reliability Validation"],
+  },
+];
 
 export default function Services() {
   return (
     <Wrapper id="services">
-      {/* <div className="lightBg" style={{ padding: "50px 0" }}>
-        <div className="container">
-          <ClientSlider />
+      <section className="container">
+        <div className="section-head" data-reveal="0">
+          <span className="eyebrow">What we do</span>
+          <h1>
+            Our <span className="grad-text">Services</span>
+          </h1>
+          <p>One partner for design, development, manufacturing and testing, from the first schematic to the final shipped unit.</p>
         </div>
-      </div> */}
-      <div className="whiteBg" style={{ padding: "60px 0" }}>
-        <div className="container">
-          <HeaderInfo>
-            <h1 className="font40 extraBold">Our Services</h1>
-            <p className="font15" style={{ color: "var(--text-muted)", marginTop: "10px" }}>
-              From the first schematic to the final shipped unit, everything under one roof.
-            </p>
-          </HeaderInfo>
-          <ServiceBoxRow className="flex">
-            <ServiceBoxWrapper>
-              
-              <ServiceBox
-                icon="roller"
-                title="Design Services"
-                subtitle="Analog/Digital Circuit Design"
-                subtitle1="Custom Circuit Design"
-                subtitle2="PCB Design"
-                subtitle3="Schematic Capture & Layout"
-              />
-           </ServiceBoxWrapper>
-            <ServiceBoxWrapper>
-              <ServiceBox
-                icon="monitor"
-                title="Electronics Development"
-                subtitle="Embedded Systems Development"
-                subtitle1="IoT Solutions"
-                subtitle2="Firmware Development"
-                subtitle3="Prototyping & Proof of Concept"
-              />  
-            </ServiceBoxWrapper>
-            <ServiceBoxWrapper>
-              <ServiceBox
-                icon="browser"
-                title="Manufacturing Services"
-                subtitle="PCB Fabrication"
-                subtitle1="PCB Assembly"
-                subtitle2="Box Build"
-                subtitle3="Contract Manufacturing"
-              />
-            </ServiceBoxWrapper>
-            <ServiceBoxWrapper>
-              <ServiceBox icon="printer" 
-              title="Testing & Validation" 
-              subtitle="Circuit Testing"
-              subtitle1="Functional Testing"
-              subtitle2="Reliability Validation" />
-            </ServiceBoxWrapper>
-          </ServiceBoxRow>
+
+        <Grid>
+          {SERVICES.map((s, i) => (
+            <Tilt key={s.title} max={5} className="card glass" data-reveal={i % 2}>
+              <span className="index">0{i + 1}</span>
+              <span className="ico">
+                <i className={`fas ${s.icon}`} />
+              </span>
+              <h3>{s.title}</h3>
+              <ul>
+                {s.items.map((it) => (
+                  <li key={it}>
+                    <i className="fas fa-check" /> {it}
+                  </li>
+                ))}
+              </ul>
+            </Tilt>
+          ))}
+        </Grid>
+      </section>
+
+      <About className="container">
+        <div className="text" data-reveal="0">
+          <span className="eyebrow">About us</span>
+          <h2>
+            Engineering excellence, <span className="grad-text">built to last</span>
+          </h2>
+          <p>
+            Agastya Global Circuits is a Bengaluru-based electronics design and manufacturing company. We build
+            custom PCBs, power electronics and embedded products, and back every unit with rigorous testing, so
+            our customers in automotive, industrial and defence sectors get reliable hardware delivered on time.
+          </p>
+          <Link to="/contact" className="btn btn-primary">
+            Contact Us <i className="fas fa-arrow-right" />
+          </Link>
         </div>
-        <div className="lightBg">
-          <div className="container">
-            <Advertising className="flexSpaceCenter">
-              <AddLeft>
-                <h4 className="font15 semiBold">About Us</h4>
-                <h2 className="font40 extraBold">Engineering Excellence, Built to Last</h2>
-                <p className="font12">
-                Agastya Global Circuits is a leading provider of circuit design and manufacturing solutions,
-                specializing in custom PCBs and testing services. We deliver high-quality,
-                reliable electronics tailored to the needs of every industry we serve.
-                </p>
-                <ButtonsRow className="flexNullCenter" style={{ margin: "30px 0"}}>
-                  <div style={{ width: "190px" }} >
-                  <Link activeClass="active" style={{ padding: "10px 15px" }} to="contact" spy={true} smooth={true} offset={-80}>
-                    <FullButton title="Contact Us" />
-                    </Link>
-                  </div>
-                </ButtonsRow>
-              </AddLeft>
-              <AddRight>
-                <AddRightInner>
-                  <div className="flexNullCenter">
-                    <AddImgWrapp1 className="flexCenter">
-                      <img src={AddImage1} alt="office" />
-                    </AddImgWrapp1>
-                    <AddImgWrapp2>
-                      <img src={AddImage2} alt="office" />
-                    </AddImgWrapp2>
-                  </div>
-                  <div className="flexNullCenter">
-                    <AddImgWrapp3>
-                      <img src={AddImage3} alt="office" />
-                    </AddImgWrapp3>
-                    <AddImgWrapp4>
-                      <img src={AddImage4} alt="office" />
-                    </AddImgWrapp4>
-                  </div>
-                </AddRightInner>
-              </AddRight>
-            </Advertising>
-          </div>
+        <div className="mosaic" data-reveal="1">
+          <img src={AddImage1} alt="Agastya facility" />
+          <img src={AddImage2} alt="Agastya facility" />
+          <img src={AddImage3} alt="Agastya facility" />
+          <img src={AddImage4} alt="Agastya facility" />
         </div>
-      </div>
+      </About>
     </Wrapper>
   );
 }
 
 const Wrapper = styled.section`
   width: 100%;
-  margin-top: 100px;
-`;
-const ServiceBoxRow = styled.div`
-  @media (max-width: 860px) {
-    flex-direction: column;
+  padding: 150px 0 110px;
+  min-height: 100vh;
+  .section-head h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 16px 0 14px;
   }
 `;
-const ServiceBoxWrapper = styled.div`
-  width: 22%;
-  margin-right: 3%;
-  padding: 30px 22px;
-  margin-top: 50px;
-  margin-bottom: 50px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: var(--card-shadow);
-  transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
-  &:last-child {
-    margin-right: 0;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  .card {
+    position: relative;
+    padding: 38px 34px;
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-image: radial-gradient(500px circle at var(--mx, 50%) var(--my, 0%), rgba(139, 92, 246, 0.16), transparent 60%);
   }
-  &:hover {
-    transform: translateY(-8px);
+  .card:hover {
     border-color: var(--primary);
-    box-shadow: var(--card-shadow-hover);
+    box-shadow: var(--glow), var(--card-shadow);
   }
-  @media (max-width: 860px) {
-    width: 100%;
-    margin-right: 0;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    text-align: center;
+  .index {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    font-family: var(--font-display);
+    font-size: 3.4rem;
+    font-weight: 700;
+    opacity: 0.07;
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    background: var(--grad);
+    color: #05060f;
+    font-size: 1.4rem;
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+  }
+  h3 {
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+  li:hover {
+    color: var(--text);
+    padding-left: 6px;
+  }
+  li i {
+    color: var(--primary);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
   }
 `;
-const HeaderInfo = styled.div`
-  @media (max-width: 860px) {
-    text-align: center;
-  }
-`;
-const Advertising = styled.div`
-  margin: 60px 0;
-  padding: 40px 0;
-  position: relative;
+const About = styled.section`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  @media (max-width: 1160px) {
-    padding: 100px 0 40px 0;
+  gap: 56px;
+  margin-top: 130px;
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.1;
+    margin: 16px 0;
   }
-  @media (max-width: 860px) {
-    flex-direction: column;
-    padding: 0 0 30px 0;
-    margin: 80px 0 0px 0;
-  }
-`;
-const ButtonsRow = styled.div`
-  @media (max-width: 860px) {
-    justify-content: space-between;
-  }
-`;
-const AddLeft = styled.div`
-  width: 50%;
   p {
-    max-width: 475px;
-  }
-  @media (max-width: 860px) {
-    width: 80%;
-    order: 2;
-    text-align: center;
-    h2 {
-      line-height: 3rem;
-      margin: 15px 0;
-    }
-    p {
-      margin: 0 auto;
-    }
-  }
-`;
-const AddRight = styled.div`
-  width: 46%;
-  @media (max-width: 860px) {
-    width: 90%;
-    order: 1;
+    color: var(--text-muted);
+    font-size: 1.05rem;
     margin-bottom: 30px;
   }
-`;
-const AddRightInner = styled.div`
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  grid-auto-rows: 110px;
-  gap: 16px;
-  > div {
-    display: contents;
+  .mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
   }
-  > div:nth-child(1) > div:nth-child(1) { grid-row: span 3; }
-  > div:nth-child(1) > div:nth-child(2) { grid-row: span 2; }
-  > div:nth-child(2) > div:nth-child(1) { grid-row: span 3; }
-  > div:nth-child(2) > div:nth-child(2) { grid-row: span 2; }
-  @media (max-width: 560px) {
-    grid-auto-rows: 80px;
-  }
-  && img {
+  .mosaic img {
     width: 100%;
-    height: 100%;
+    height: 190px;
     object-fit: cover;
-    display: block;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    transition: transform 0.5s ease, box-shadow 0.4s ease;
   }
-`;
-const AddImgWrapp1 = styled.div`
-  width: 100%;
-  min-height: 0;
-  margin: 0;
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: 1rem;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -moz-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  .mosaic img:nth-child(even) {
+    margin-top: 30px;
   }
-`;
-const AddImgWrapp2 = styled.div`
-  width: 100%;
-  margin: 0;
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: 1rem;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -moz-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  .mosaic img:nth-child(odd) {
+    margin-bottom: 30px;
   }
-`;
-const AddImgWrapp3 = styled.div`
-  width: 100%;
-  margin: 0;
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: 1rem;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -moz-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  .mosaic img:hover {
+    transform: scale(1.04) rotate(-1deg);
+    box-shadow: var(--glow);
   }
-`;
-const AddImgWrapp4 = styled.div`
-  width: 100%;
-  margin: 0;
-  img {
-    width: 100%;
-    height: auto;
-    border-radius: 1rem;
-    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -webkit-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
-    -moz-box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    text-align: center;
   }
 `;

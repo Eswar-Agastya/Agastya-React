@@ -1,387 +1,683 @@
-import React from "react";
-import styled from "styled-components";
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from "react";
+import styled, { keyframes } from "styled-components";
+import { Link } from "react-router-dom";
+import Tilt from "../Elements/Tilt";
+import CountUp from "../Elements/CountUp";
 
-// Components
-import FullButton from "../Buttons/FullButton";
-// Assets
-import ClientSlider from "../Elements/ClientSlider";
-
-import HeaderImage from "../../assets/img/header-img.jpg";
-import QuotesIcon from "../../assets/svg/Quotes";
-import Dots from "../../assets/svg/Dots";
-
-// import { Link } from "react-scroll";
-import ProjectBox from "../Elements/ProjectBox";
-// Assets
 import ProjectImg1 from "../../assets/img/domains/automotive.png";
 import ProjectImg2 from "../../assets/img/domains/commercial.png";
 import ProjectImg3 from "../../assets/img/domains/plain1.png";
-// import ProjectImg4 from "../../assets/img/domains/plain1.png";
-// import ProjectImg5 from "../../assets/img/domains/plain2.jpg";
-// import ProjectImg6 from "../../assets/img/domains/plan.jpg";
+import ClientLogo01 from "../../assets/img/clients/logo01.svg";
+import ClientLogo02 from "../../assets/img/clients/logo02.svg";
+import ClientLogo03 from "../../assets/img/clients/logo03.svg";
+import ClientLogo04 from "../../assets/img/clients/logo04.svg";
+import ClientLogo05 from "../../assets/img/clients/logo05.svg";
+import ClientLogo06 from "../../assets/img/clients/logo06.svg";
+
+const WORDS = ["Circuits", "PCBs", "Power Systems", "Innovation"];
+
+const TICKER = ["Circuit Design", "PCB Fabrication", "PCB Assembly", "Embedded Systems", "IoT Solutions", "Box Build", "Testing & Validation", "Power Electronics"];
+
+const STATS = [
+  { end: 40, suffix: "", label: "Max PCB layers" },
+  { end: 500, suffix: "W", label: "Max output power" },
+  { end: 3, suffix: "", label: "Industries served" },
+  { end: 100, suffix: "%", label: "Quality tested" },
+];
+
+const INDUSTRIES = [
+  { img: ProjectImg1, icon: "fa-car-side", title: "Automotive", text: "Robust power and control electronics built for demanding vehicle environments." },
+  { img: ProjectImg2, icon: "fa-industry", title: "Commercial & Industrial", text: "Efficient converters, controllers and PCBs for automation and commercial systems." },
+  { img: ProjectImg3, icon: "fa-shield-halved", title: "Defence", text: "High-reliability, precision-tested electronics for mission-critical applications." },
+];
+
+const PROCESS = [
+  { icon: "fa-pen-ruler", title: "Design", text: "Schematic capture, layout and simulation." },
+  { icon: "fa-microchip", title: "Prototype", text: "Rapid proofs of concept and firmware bring-up." },
+  { icon: "fa-industry", title: "Manufacture", text: "Multilayer PCB fabrication, assembly and box build." },
+  { icon: "fa-vial-circle-check", title: "Validate", text: "Functional and reliability testing before delivery." },
+];
+
+const LOGOS = [ClientLogo01, ClientLogo02, ClientLogo03, ClientLogo04, ClientLogo05, ClientLogo06];
+
+const PINS = [60, 100, 140, 180, 220, 260, 300, 340];
+const TRACES = [
+  "M60 20 V60 H120 V100 H200",
+  "M140 20 V70 H180 V110 H200",
+  "M220 20 V50 H280 V110 H200",
+  "M300 20 V90 H240 V120 H200",
+  "M60 380 V340 H120 V300 H200",
+  "M140 380 V330 H180 V290 H200",
+  "M220 380 V350 H280 V290 H200",
+  "M300 380 V310 H240 V280 H200",
+  "M20 140 H70 V160 H130",
+  "M20 260 H70 V240 H130",
+  "M380 140 H330 V160 H270",
+  "M380 260 H330 V240 H270",
+];
+
+function ChipArt() {
+  return (
+    <svg className="chipart" viewBox="0 0 400 400" role="img" aria-label="Glowing microchip with circuit traces">
+      <defs>
+        <linearGradient id="chipGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#22d3ee" />
+          <stop offset="55%" stopColor="#8b5cf6" />
+          <stop offset="100%" stopColor="#f472b6" />
+        </linearGradient>
+        <radialGradient id="chipGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#chipGlow)" />
+      <g fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {TRACES.map((d, i) => (
+          <g key={i}>
+            <path d={d} stroke="url(#chipGrad)" opacity="0.28" />
+            <path d={d} stroke="url(#chipGrad)" className="pulse" style={{ animationDelay: `${i * 0.35}s` }} />
+          </g>
+        ))}
+      </g>
+      {PINS.map((p) => (
+        <g key={p} fill="url(#chipGrad)" opacity="0.85">
+          <rect x={p - 3} y="132" width="6" height="14" rx="2" />
+          <rect x={p - 3} y="254" width="6" height="14" rx="2" />
+        </g>
+      ))}
+      <rect x="130" y="130" width="140" height="140" rx="22" fill="rgba(10,12,30,0.85)" stroke="url(#chipGrad)" strokeWidth="3" className="die" />
+      <rect x="150" y="150" width="100" height="100" rx="14" fill="none" stroke="url(#chipGrad)" strokeWidth="1.5" opacity="0.6" />
+      <text x="200" y="196" textAnchor="middle" fontFamily="Space Grotesk, Inter, sans-serif" fontWeight="700" fontSize="30" fill="url(#chipGrad)">
+        AGC
+      </text>
+      <text x="200" y="222" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="11" letterSpacing="3" fill="#9aa1c7">
+        CIRCUITS
+      </text>
+      {[[60, 20], [300, 20], [60, 380], [300, 380], [20, 140], [380, 260]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="5" fill="#22d3ee" className="node" style={{ animationDelay: `${i * 0.4}s` }} />
+      ))}
+    </svg>
+  );
+}
+
+function RotatingWord() {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setI((n) => (n + 1) % WORDS.length), 2600);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <Word key={i} className="grad-text">
+      {WORDS[i]}
+    </Word>
+  );
+}
 
 export default function Header() {
   return (
     <Wrapper id="home">
-      <HeaderSection className="container flexSpaceCenter">
-        <LeftSide className="flexCenter">
-          <div>
-            <Eyebrow>Electronics Design &amp; Manufacturing</Eyebrow>
-            <h1 className="extraBold font60">
-              Powering Tomorrow's <GradientText>Circuits</GradientText>
-            </h1>
-            <HeaderP className="font15 semiBold">
-              Agastya Global Circuits delivers end-to-end electronics solutions, from circuit design and PCB
-              fabrication to assembly and testing. We combine innovation, uncompromising quality and a
-              customer-first approach to serve automotive, industrial and defence clients.
-            </HeaderP>
-            <BtnRow>
-              <BtnWrapper>
-                <Link to="/services">
-                  <FullButton title="Explore Services"/>
-                </Link>
-              </BtnWrapper>
-              <BtnWrapper>
-                <Link to="/contact">
-                  <FullButton title="Get a Quote" border />
-                </Link>
-              </BtnWrapper>
-            </BtnRow>
+      <Hero className="container">
+        <HeroText>
+          <span className="eyebrow">Electronics Design &amp; Manufacturing</span>
+          <h1>
+            Powering tomorrow's
+            <br />
+            <RotatingWord />
+          </h1>
+          <p>
+            Agastya Global Circuits delivers end-to-end electronics solutions: circuit design, multilayer PCB
+            fabrication, assembly and rigorous testing. Our quality-first, customer-first approach serves
+            automotive, industrial and defence clients across India.
+          </p>
+          <div className="actions">
+            <Link to="/services" className="btn btn-primary">
+              Explore Services <i className="fas fa-arrow-right" />
+            </Link>
+            <Link to="/contact" className="btn btn-ghost">
+              Get a Quote
+            </Link>
           </div>
-        </LeftSide>
-        <RightSide>
-          <ImageWrapper>
-            <Img className="radius8" src={HeaderImage} alt="office" style={{zIndex: 9}} />
-            <QuoteWrapper className="flexCenter darkBg radius8">
-              <QuotesWrapper>
-                <QuotesIcon />
-              </QuotesWrapper>
-              <div>
-                <p className="font15 whiteColor">
-                  <em>Empowering Innovation Through Quality and Precision.</em>
-                </p>
-                <p className="font13 orangeColor textRight" style={{marginTop: '10px'}}>Agastya</p>
-              </div>
-            </QuoteWrapper>
-            <DotsWrapper>
-              <Dots />
-            </DotsWrapper>
-          </ImageWrapper>
-          <GreyDiv className="lightBg"></GreyDiv>
-        </RightSide>
-      </HeaderSection>
+        </HeroText>
 
-      {/* New Section */}
-      <AdditionalSection>
-        
-        <div className="whiteBg">
-        <div className="container">
-        <HeaderInfoWrapper> 
-          <MultiColorText> Our <span className="textRed">Industries</span> 
-          </MultiColorText> 
-          <SectionSub>Specialised electronics for the sectors where reliability matters most.</SectionSub>
-          </HeaderInfoWrapper>
-          
-          <div className="row textCenter">
-            <div className="col-xs-12 col-sm-4 col-md-4 col-lg-4">
-            <plain />
-              <ProjectBox
-                img={ProjectImg1}
-                title="Automotive"
-                text="Robust power and control electronics built for demanding vehicle environments."
-                // action={() => alert("clicked")}
-              />
+        <HeroVisual>
+          <Tilt max={10} className="tilt">
+            <div className="frame glass">
+              <ChipArt />
+              <div className="scan" />
             </div>
-            <div className="col-xs-12 col-sm-4 col-md-4 col-lg-4">
-              <ProjectBox
-                img={ProjectImg2}
-                title="Commercial and Industrial"
-                text="Efficient converters, controllers and PCBs for automation and commercial systems."
-                // action={() => alert("clicked")}
-              />
-            </div>
-            <div className="col-xs-12 col-sm-4 col-md-4 col-lg-4">
-              {/* <img src={ProjectImg3} alt="" style={{ width:"20%" }}/> */}
-              <ProjectBox
-                img={ProjectImg3}
-                title="Defence"
-                text="High-reliability, precision-tested electronics for mission-critical applications."
-                // action={() => alert("clicked")}
-              />
-            </div>
-          </div>
-          {/* <div className="row textCenter">
-            <div className="col-xs-12 col-sm-4 col-md-4 col-lg-4">
-              <ProjectBox
-                img={ProjectImg4}
-                title="75W AC-DC Series"
-                text=""
-                // action={() => alert("clicked")}
-              />
-            </div>
-            <div className="col-xs-12 col-sm-4 col-md-4 col-lg-4">
-              <ProjectBox
-                img={ProjectImg5}
-                title="100W AC-DC Series"
-                text=""
-                action={() => alert("clicked")}
-              />
-            </div>
-            <div className="col-xs-12 col-sm-4 col-md-4 col-lg-4">
-              <ProjectBox
-                img={ProjectImg6}
-                title="500W AC-DC Series"
-                text=""
-                // action={() => alert("clicked")}
-              />
-            </div>
-          </div> */}
-          
-          <div className="row flexCenter">
-            <div style={{ margin: "50px 0", width: "200px" }}>
-              {/* <FullButton title="Load More" action={() => alert("clicked")} /> */}
-            </div>
-          </div>
+          </Tilt>
+          <Chip className="glass c1">
+            <i className="fas fa-bolt" /> Up to 500W
+          </Chip>
+          <Chip className="glass c2">
+            <i className="fas fa-layer-group" /> 40-layer PCBs
+          </Chip>
+          <Chip className="glass c3">
+            <i className="fas fa-shield-halved" /> Defence grade
+          </Chip>
+          <Ring />
+        </HeroVisual>
+      </Hero>
+
+      <Ticker aria-hidden="true">
+        <div className="track">
+          {[...TICKER, ...TICKER].map((t, i) => (
+            <span key={i}>
+              <i className="fas fa-microchip" /> {t}
+            </span>
+          ))}
         </div>
-      </div>
-      {/* <ExtraContentWrapper>
-          <ImgWrapper><Img className="radius8" src={ExtraImage1} alt="extra-img1" /></ImgWrapper>
-          <TextSection>
-            <h2 className="font40 extraBold">Leading The Future of Electronics</h2>
-            <p className="font15">
-              Our cutting-edge circuit solutions and services drive innovation and efficiency in the electronics industry.
-            </p>
-          </TextSection>
-        </ExtraContentWrapper>
-        <ExtraContentWrapper>
-          <ImgWrapper><Img className="radius8" src={ExtraImage2} alt="extra-img2" /></ImgWrapper>
-          <TextSection>
-            <h2 className="font40 extraBold">Precision and Reliability</h2>
-            <p className="font15">
-              We are committed to delivering products that meet the highest standards of precision and reliability.
-            </p>
-          </TextSection>
-        </ExtraContentWrapper> */}
-      </AdditionalSection>
-      <AdditionalSection1>
-      <HeaderInfoWrapper> 
-          <MultiColorText> Our <span className="textRed">Clients</span> 
-          </MultiColorText> 
-          <SectionSub>Trusted by leading brands for quality, precision and on-time delivery.</SectionSub>
-          </HeaderInfoWrapper>
-          <div className="lightBg" style={{ padding: "50px 0" }}>
-                  <div className="container">
-                    <ClientSlider />
-                  </div>
-                </div>
-                <ButtonWrapper> <Link activeClass="active" style={{width:"400px", padding: "10px 15px" } } to="products" spy={true} smooth={true} offset={-80} > 
-                <FullButton title="Let's Know About Our Products"/> </Link> </ButtonWrapper>
-      </AdditionalSection1>
+      </Ticker>
+
+      <section className="container">
+        <StatsGrid data-reveal="0">
+          {STATS.map((s) => (
+            <div key={s.label} className="glass stat">
+              <strong className="grad-text">
+                <CountUp end={s.end} suffix={s.suffix} />
+              </strong>
+              <span>{s.label}</span>
+            </div>
+          ))}
+        </StatsGrid>
+      </section>
+
+      <Block className="container">
+        <div className="section-head" data-reveal="0">
+          <span className="eyebrow">Industries</span>
+          <h2>
+            Built for sectors where <span className="grad-text">reliability</span> matters
+          </h2>
+          <p>Specialised electronics for the sectors where failure is not an option.</p>
+        </div>
+        <Cards>
+          {INDUSTRIES.map((c, i) => (
+            <Tilt key={c.title} max={6} className="card glass" data-reveal={i}>
+              <div className="thumb">
+                <img src={c.img} alt={c.title} />
+              </div>
+              <div className="body">
+                <span className="ico">
+                  <i className={`fas ${c.icon}`} />
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            </Tilt>
+          ))}
+        </Cards>
+      </Block>
+
+      <Block className="container">
+        <div className="section-head" data-reveal="0">
+          <span className="eyebrow">How we work</span>
+          <h2>
+            From schematic to <span className="grad-text">shipped unit</span>
+          </h2>
+          <p>One team, one roof, every stage of the product lifecycle.</p>
+        </div>
+        <Steps>
+          {PROCESS.map((p, i) => (
+            <div className="step glass" key={p.title} data-reveal={i}>
+              <span className="num">0{i + 1}</span>
+              <span className="ico">
+                <i className={`fas ${p.icon}`} />
+              </span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </Steps>
+      </Block>
+
+      <Block className="container">
+        <div className="section-head" data-reveal="0">
+          <span className="eyebrow">Clients</span>
+          <h2>
+            Trusted by <span className="grad-text">leading brands</span>
+          </h2>
+          <p>Quality, precision and on-time delivery, project after project.</p>
+        </div>
+        <Logos data-reveal="0">
+          <div className="track">
+            {[...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS].map((l, i) => (
+              <div className="logo" key={i}>
+                <img src={l} alt="client logo" />
+              </div>
+            ))}
+          </div>
+        </Logos>
+      </Block>
+
+      <section className="container">
+        <Cta className="glass" data-reveal="0">
+          <div>
+            <h2>
+              Have a project in <span className="grad-text">mind?</span>
+            </h2>
+            <p>Explore our product range or tell us what you need and we'll engineer it.</p>
+          </div>
+          <div className="actions">
+            <Link to="/products" className="btn btn-primary">
+              View Products
+            </Link>
+            <Link to="/contact" className="btn btn-ghost">
+              Contact Us
+            </Link>
+          </div>
+        </Cta>
+      </section>
     </Wrapper>
   );
 }
 
-// Styled Components
+const rise = keyframes`
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+`;
+const floatY = keyframes`
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+`;
+const spin = keyframes` to { transform: rotate(360deg); } `;
+const dash = keyframes` from { stroke-dashoffset: 278; } to { stroke-dashoffset: 0; } `;
+const breathe = keyframes`
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.4)); }
+  50% { filter: drop-shadow(0 0 16px rgba(139, 92, 246, 0.9)); }
+`;
+const blip = keyframes`
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+`;
+const scroll = keyframes` to { transform: translateX(-50%); } `;
+const scan = keyframes`
+  0% { top: -20%; }
+  100% { top: 120%; }
+`;
+
 const Wrapper = styled.div`
-  padding-top: 80px;
   width: 100%;
+  padding-top: 90px;
+  overflow: hidden;
 `;
-
-const HeaderSection = styled.section`
-  margin-top: 50px;
-  min-height: 840px;
-  display: flex;
-  flex-wrap: wrap;
-  @media (max-width: 960px) {
-    flex-direction: column;
-  }
-`;
-
-const LeftSide = styled.div`
-  width: 50%;
-  height: 100%;
-  @media (max-width: 960px) {
-    width: 100%;
-    order: 2;
-    margin: 50px 0;
-    text-align: center;
-  }
-  @media (max-width: 560px) {
-    margin: 80px 0 50px 0;
-  }
-`;
-
-const RightSide = styled.div`
-  width: 50%;
-  height: 100%;
-  @media (max-width: 960px) {
-    width: 100%;
-    order: 1;
-    margin-top: 30px;
-  }
-`;
-
-const HeaderP = styled.div`
-  max-width: 470px;
-  padding: 15px 0 50px 0;
-  line-height: 1.5rem;
-  @media (max-width: 960px) {
-    padding: 15px 0 50px 0;
-    text-align: center;
-    max-width: 100%;
-  }
-`;
-
-const BtnWrapper = styled.div`
-  width: 190px;
-  @media (max-width: 960px) {
-    margin: 0 auto;
-  }
-`;
-
-const BtnRow = styled.div`
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  a {
-    padding: 0;
-  }
-  @media (max-width: 960px) {
-    justify-content: center;
-  }
-`;
-
-const Eyebrow = styled.span`
+const Word = styled.span`
   display: inline-block;
-  margin-bottom: 18px;
-  padding: 6px 16px;
-  border-radius: 30px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--primary);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  animation: ${rise} 0.6s ease both, shine 6s linear infinite;
 `;
-
-const GradientText = styled.span`
-  background: linear-gradient(90deg, var(--primary), #1e90ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-`;
-
-const SectionSub = styled.p`
-  margin-top: 10px;
-  color: var(--text-muted);
-  font-size: 1.05rem;
-`;
-
-const GreyDiv = styled.div`
-  background-image: linear-gradient(180deg, var(--bg-alt), transparent);
-  width: 30%;
-  height: 700px;
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 0;
+const Hero = styled.section`
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 40px;
+  min-height: min(calc(100vh - 90px), 820px);
+  padding-top: 40px;
+  padding-bottom: 40px;
   @media (max-width: 960px) {
-    display: none;
+    grid-template-columns: 1fr;
+    text-align: center;
+    min-height: 0;
+    padding-top: 60px;
   }
 `;
-
-const ImageWrapper = styled.div`
-  display: flex;
-  justify-content: flex-end;
+const HeroText = styled.div`
+  h1 {
+    font-size: clamp(2.6rem, 6.2vw, 5rem);
+    font-weight: 700;
+    line-height: 1.02;
+    margin: 22px 0;
+  }
+  p {
+    max-width: 540px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  @media (max-width: 960px) {
+    p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .actions {
+      justify-content: center;
+    }
+  }
+`;
+const HeroVisual = styled.div`
   position: relative;
-  z-index: 9;
-  @media (max-width: 960px) {
-    width: 100%;
-    justify-content: center;
-  }
-`;
-
-const Img = styled.img`
-  @media (max-width: 560px) {
-    width: 80%;
-    height: auto;
-  }
-`;
-
-const QuoteWrapper = styled.div`
-  position: absolute;
-  left: 0;
-  bottom: 50px;
-  max-width: 330px;
   padding: 30px;
-  z-index: 99;
-  @media (max-width: 960px) {
-    left: 20px;
+  .tilt {
+    position: relative;
+    z-index: 2;
   }
-  @media (max-width: 560px) {
-    bottom: -50px;
+  .frame {
+    position: relative;
+    overflow: hidden;
+    padding: 10px;
+    border-radius: 32px;
+    box-shadow: var(--glow), var(--card-shadow);
+    img {
+      display: block;
+      width: 100%;
+      border-radius: 24px;
+    }
+    .chipart {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12), transparent 70%);
+    }
+    .pulse {
+      stroke-dasharray: 18 260;
+      animation: ${dash} 3.2s linear infinite;
+    }
+    .die {
+      animation: ${breathe} 3s ease-in-out infinite;
+    }
+    .node {
+      animation: ${blip} 2s ease-in-out infinite;
+    }
+  }
+  .scan {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 18%;
+    background: linear-gradient(transparent, rgba(34, 211, 238, 0.28), transparent);
+    animation: ${scan} 4.5s linear infinite;
+    pointer-events: none;
   }
 `;
-
-const QuotesWrapper = styled.div`
+const Chip = styled.div`
   position: absolute;
-  left: -20px;
-  top: -10px;
-`;
-
-const DotsWrapper = styled.div`
-  position: absolute;
-  right: -100px;
-  bottom: 100px;
-  z-index: 2;
-  @media (max-width: 960px) {
-    right: 100px;
-  }
-  @media (max-width: 560px) {
-    display: none;
-  }
-`;
-
-const AdditionalSection = styled.div`
-  padding: 10px 0;
-  background-color: var(--bg-alt);
-`;
-
-const ExtraContentWrapper = styled.div`
-  width: 100%;
-  max-width: 1100px;
+  z-index: 3;
   display: flex;
-  flex-direction: column;
-  margin: 0 auto 50px auto;
-  @media (max-width: 960px) {
-    flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  animation: ${floatY} 5s ease-in-out infinite;
+  i {
+    color: var(--primary);
+  }
+  &.c1 {
+    top: 2%;
+    left: -2%;
+  }
+  &.c2 {
+    bottom: 12%;
+    left: -6%;
+    animation-delay: -1.7s;
+  }
+  &.c3 {
+    top: 42%;
+    right: -4%;
+    animation-delay: -3.2s;
+    i {
+      color: var(--accent);
+    }
+  }
+  @media (max-width: 560px) {
+    font-size: 0.74rem;
+    padding: 7px 12px;
   }
 `;
-
-const ImgWrapper = styled.div`
-  max-width: 500px;
-  margin: 0 auto;
+const Ring = styled.div`
+  position: absolute;
+  inset: -2%;
+  border-radius: 50%;
+  border: 1px dashed var(--border);
+  animation: ${spin} 40s linear infinite;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+  }
 `;
-
-const TextSection = styled.div`
-  padding: 20px;
+const Ticker = styled.div`
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: 16px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  .track {
+    display: flex;
+    width: max-content;
+    gap: 48px;
+    animation: ${scroll} 30s linear infinite;
+  }
+  span {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  i {
+    color: var(--primary);
+    margin-right: 8px;
+  }
 `;
-
-
-const HeaderInfoWrapper = styled.div` text-align: center; padding: 20px; .font13 { font-size: 13px; } `; 
-const MultiColorText = styled.h1` font-size: 40px; font-weight: 800; & > .textRed { background: linear-gradient(90deg, var(--primary), #ff4fa3); -webkit-background-clip: text; background-clip: text; color: transparent; } `;
-
-const AdditionalSection1 = styled.div`
-  padding: 20px 0;
-  background-color: var(--bg-alt);
+const StatsGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 70px;
+  .stat {
+    padding: 28px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.1;
+  }
+  .stat > span {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 `;
-const ButtonWrapper = styled.div` 
-  display: flex; justify-content: center; 
-  align-items: center; 
-  height: 100px; 
-  /* Adjust the height according to your need */
-   `; 
-
-// const FullButton = styled.button` /* Add your button styles here */ padding: 10px 15px; background-color: #4CAF50; /* Example background */ color: white; border: none; border-radius: 3px; cursor: pointer; `
+const Block = styled.section`
+  padding-top: 120px;
+`;
+const Cards = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  .card {
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    &:hover {
+      border-color: var(--primary);
+      box-shadow: var(--glow), var(--card-shadow);
+    }
+  }
+  .thumb {
+    height: 210px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(139, 92, 246, 0.16));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+  }
+  .card:hover .thumb img {
+    transform: scale(1.08);
+  }
+  .body {
+    position: relative;
+    padding: 34px 26px 28px;
+  }
+  .ico {
+    position: absolute;
+    top: -24px;
+    left: 26px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--grad);
+    color: #05060f;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+  }
+  h3 {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+  p {
+    color: var(--text-muted);
+    font-size: 0.97rem;
+  }
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+`;
+const Steps = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  position: relative;
+  .step {
+    position: relative;
+    padding: 30px 24px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    &:hover {
+      transform: translateY(-8px);
+      border-color: var(--secondary);
+    }
+  }
+  .num {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--text);
+    opacity: 0.07;
+  }
+  .ico {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 18px;
+    border-radius: 16px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    font-size: 1.2rem;
+  }
+  h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+`;
+const Logos = styled.div`
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  .track {
+    display: flex;
+    width: max-content;
+    gap: 22px;
+    animation: ${scroll} 45s linear infinite;
+  }
+  &:hover .track {
+    animation-play-state: paused;
+  }
+  .logo {
+    width: 220px;
+    height: 120px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 26px;
+    border-radius: 18px;
+    background: var(--logo-tile);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--glow);
+    }
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+`;
+const Cta = styled.div`
+  margin: 120px auto 100px;
+  padding: 56px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(139, 92, 246, 0.14), rgba(244, 114, 182, 0.1));
+  h2 {
+    font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  p {
+    color: var(--text-muted);
+    max-width: 480px;
+  }
+  .actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    padding: 36px 24px;
+    text-align: center;
+    justify-content: center;
+    p {
+      margin: 0 auto;
+    }
+  }
+`;
