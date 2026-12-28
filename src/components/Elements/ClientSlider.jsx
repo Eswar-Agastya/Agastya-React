@@ -91,6 +91,12 @@ const LogoWrapper = styled.div`
   width: 100%;
   height: 100px;
   cursor: pointer;
+  border-radius: 12px;
+  background: var(--logo-tile);
+  transition: transform 0.3s ease;
+  :hover {
+    transform: scale(1.05);
+  }
   :focus-visible {
     outline: none;
     border: 0px;

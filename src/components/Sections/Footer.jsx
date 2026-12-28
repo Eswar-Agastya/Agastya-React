@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import AGC from "../../assets/img/AGC Logo.png";
+import AGC from "../../assets/img/AGC Logo Light.png";
 import '@fortawesome/fontawesome-free/css/all.min.css'; // Font Awesome CSS
 
 export default function Contact() {
@@ -45,13 +45,14 @@ export default function Contact() {
           <div className="footer-links">
             <div className="footer-links-col">
               <div className="footer-links-title">COMPANY</div>
-              <Link to="/about">About Us</Link>
+              <Link to="/home">Home</Link>
               <Link to="/services">Services</Link>          
               <Link to="/contact">Contact</Link>
             </div>
             <div className="footer-links-col">
               <div className="footer-links-title">PRODUCTS</div>
               <Link to="/products">Our Products</Link>
+              <Link to="/contact">Request a Quote</Link>
             </div>
           </div>
         </div>
@@ -66,7 +67,7 @@ export default function Contact() {
 // Styled Components
 const Wrapper = styled.div`
   width: 100%;
-  background: #77797dff;
+  background: var(--footer-bg);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -106,13 +107,15 @@ const Footer = styled.footer`
     color: #fff;
   }
   .footer-logo {
-    width: 64px;
+    width: 84px;
     height: 64px;
     object-fit: contain;
-    filter: drop-shadow(0 0 12px #1976d2aa) drop-shadow(0 0 24px #fff3);
     background: transparent;
-    border-radius: 12px;
-    transition: filter 0.3s;
+    filter: none !important;
+    transition: transform 0.3s;
+  }
+  .footer-logo:hover {
+    transform: scale(1.06);
   }
   .footer-company {
     font-size: 1.1rem;
@@ -186,7 +189,7 @@ const Footer = styled.footer`
     text-align: center;
     font-size: 0.95rem;
     color: #e0e0e0;
-    border-top: 1px solid #bdbdbd;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
     padding-top: 16px;
     margin-top: 16px;
   }

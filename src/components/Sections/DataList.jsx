@@ -48,19 +48,32 @@ export default function ContactList() {
 }
 
 const Wrapper = styled.div`
-  padding: 70px 0;
+  padding: 110px 20px 70px;
+  max-width: 1200px;
+  margin: 0 auto;
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
 `;
 
 const Table = styled.table`
   width: 100%;
   border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  tbody tr:hover {
+    background: var(--bg-alt);
+  }
   th,
   td {
-    border: 1px solid #dddddd;
+    border: 1px solid var(--border);
     text-align: left;
     padding: 8px;
   }
   th {
-    background-color: #f2f2f2;
+    background-color: var(--bg-alt);
   }
 `;

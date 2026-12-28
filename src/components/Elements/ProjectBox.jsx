@@ -16,13 +16,29 @@ export default function ProjectBox({ img, title, text, action}) {
 const Wrapper = styled.div`
   width: 100%;
   margin-top: 30px;
+  padding: 20px 20px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+  :hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: var(--card-shadow-hover);
+  }
   img {
     width: 100%;
-    height: auto;
-    margin: 20px 0;
+    height: 220px;
+    object-fit: cover;
+    margin: 0 0 20px;
   }
   h3 {
     padding-bottom: 10px;
+  }
+  p {
+    color: var(--text-muted);
+    line-height: 1.5;
   }
 `;
 const ImgBtn = styled.button`
@@ -31,7 +47,13 @@ const ImgBtn = styled.button`
   outline: none;
   padding: 0px;
   margin: 0px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  img {
+    transition: transform 0.5s ease;
+  }
   :hover > img {
-    opacity: 0.5;
+    transform: scale(1.06);
   }
 `;

@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 // Assets
 import CloseIcon from "../../assets/svg/CloseIcon";
 //import LogoIcon from "../../assets/svg/Logo";
-import AGC from "../../assets/img/AGC Logo.png";
+import AGC from "../../assets/img/AGC Logo Light.png";
 
 
 export default function Sidebar({ sidebarOpen, toggleSidebar }) {
@@ -14,7 +14,7 @@ export default function Sidebar({ sidebarOpen, toggleSidebar }) {
     <Wrapper className="animate darkBg" sidebarOpen={sidebarOpen}>
       <SidebarHeader className="flexSpaceCenter">
         <div className="flexNullCenter">
-        <img src={AGC} alt="" style={{ width:"20%" }}/>
+        <img className="brand-logo" src={AGC} alt="Agastya Global Circuits logo" style={{ width:"20%" }}/>
           <h1 className="whiteColor font20" style={{ marginLeft: "15px" }}>
           Agastya Global Circuits
           </h1>
