@@ -120,6 +120,19 @@ function ChipArt() {
       ))}
       <rect x="130" y="130" width="140" height="140" rx="22" fill="rgba(10,12,30,0.85)" stroke="url(#chipGrad)" strokeWidth="3" className="die" />
       <rect x="150" y="150" width="100" height="100" rx="14" fill="none" stroke="url(#chipGrad)" strokeWidth="1.5" opacity="0.6" />
+      <g stroke="url(#chipGrad)" strokeWidth="0.8" opacity="0.35">
+        {[170, 185, 215, 230].map((v) => (
+          <g key={v}>
+            <line x1={v} y1="238" x2={v} y2="244" />
+            <line x1={v} y1="156" x2={v} y2="162" />
+          </g>
+        ))}
+      </g>
+      {TRACES.slice(0, 8).map((d, i) => (
+        <circle key={i} r="3.5" fill="#fff" className="packet">
+          <animateMotion dur={`${3 + (i % 4) * 0.6}s`} begin={`${i * 0.4}s`} repeatCount="indefinite" path={d} />
+        </circle>
+      ))}
       <text x="200" y="196" textAnchor="middle" fontFamily="Space Grotesk, Inter, sans-serif" fontWeight="700" fontSize="30" fill="url(#chipGrad)">
         AGC
       </text>
@@ -431,6 +444,9 @@ const HeroVisual = styled.div`
     }
     .node {
       animation: ${blip} 2s ease-in-out infinite;
+    }
+    .packet {
+      filter: drop-shadow(0 0 5px #22d3ee);
     }
     .build {
       stroke-dasharray: 1;
